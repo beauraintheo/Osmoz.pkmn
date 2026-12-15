@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { WelcomePage, welcomeQueryOptions } from "@/features/welcome";
+import { WelcomePage } from "@/features/welcome";
 import { env } from "@/lib/env";
 
 export const Route = createFileRoute("/")({
@@ -8,6 +8,4 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [{ title: `Accueil · ${env.VITE_APP_NAME}` }],
   }),
-  loader: ({ context }) =>
-    context.queryClient.query({ ...welcomeQueryOptions, staleTime: "static" }),
 });

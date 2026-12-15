@@ -1,19 +1,16 @@
 import type { ReactElement } from "react";
 
 import { Button } from "@/components/ui/Button";
+import { env } from "@/lib/env";
 
-import type { Welcome } from "../schemas";
+const stack = ["React 19", "TanStack Router", "TanStack Query", "Tailwind CSS", "shadcn/ui", "Zod"];
 
-type WelcomeCardProps = {
-  welcome: Welcome;
-};
-
-export const WelcomeCard = ({ welcome }: WelcomeCardProps): ReactElement => (
+export const WelcomeCard = (): ReactElement => (
   <section className="flex max-w-xl flex-col gap-4 rounded-lg border p-6">
-    <h1 className="font-bold text-3xl">{welcome.title}</h1>
+    <h1 className="font-bold text-3xl">{env.VITE_APP_NAME}</h1>
 
     <ul className="flex flex-wrap gap-2">
-      {welcome.stack.map((item) => (
+      {stack.map((item) => (
         <li key={item} className="rounded-md bg-secondary px-2 py-1 text-sm">
           {item}
         </li>

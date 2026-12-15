@@ -2,7 +2,8 @@
 
 [Suivi des décisions](README.md) · 15 décembre 2026 · Séquencement proposé
 
-**Premier prototype** — [Cinq tickets pour explorer une extension](tickets-collection.md). Catalogue réel, puis inventaire de démonstration.
+**Premier prototype** — Parcourir une extension française sur mobile et ordinateur,
+puis identifier les versions manquantes dans une collection de démonstration.
 
 **Jalon jouable ultérieur (phase 5)** — Depuis un navigateur mobile, créer un compte,
 terminer un défi, recevoir un booster, l’ouvrir et retrouver ses cartes sur
@@ -13,9 +14,6 @@ indiquent les dépendances du travail, sans engagement de calendrier.
 
 ## 1. Cadrer la collection · en cours
 
-Un ticket de documentation existe pour cette phase. Le découpage des étapes
-en tickets sera fait ensemble après la relecture.
-
 **Livrables** — [Vision](vision.md) réécrite, [accès](acces.md) validé,
 [glossaire de collection](collection.md) et grille de
 comptage avec des exemples de normale, reverse, secrète, double et promo.
@@ -25,10 +23,17 @@ compteurs sur la grille fictive, y compris avec une reverse seule.
 
 ## 2. Explorer une extension · prochain lot
 
-[Découpage et critères d’acceptation](tickets-collection.md)
+**Catalogue** — Parcourir les 120 numéros de Nuit Noire, ouvrir une fiche
+et retrouver sa position et le focus à la fermeture. Garder le nom et le
+numéro lisibles si l’image manque. Permettre de réessayer après une erreur.
 
-- Démo 1 — vérifier une extension, charger son catalogue, parcourir les cartes et leurs fiches.
-- Démo 2 — simuler la possession, vérifier les compteurs et afficher la médaille de série.
+**Collection de démonstration** — Tester trois inventaires (vide, partiel,
+terminé). Filtrer les versions manquantes et afficher la [médaille](collection.md)
+du dernier palier vérifié. Une reverse seule laisse la normale dans les
+manquantes. Un objectif inconnu ne déclenche aucune médaille.
+
+**Pour avancer** — Vérifier les deux parcours à 375 et 1 440 px en clair
+et en sombre, au clavier et au toucher, avec un contrôle d’accessibilité.
 
 L’enrichissement des espèces et les taux de tirage attendront leurs usages
 respectifs. Vérifier les conditions de diffusion avant publication.

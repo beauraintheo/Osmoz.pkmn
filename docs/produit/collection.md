@@ -2,8 +2,8 @@
 
 [Fiche 02](README.md) · Règle de comptage corrigée le 15 décembre 2026
 
-Une collection reprend une extension réelle. ME5 est une candidate à examiner
-pour le catalogue français. Séparer le JCC physique et Pocket, dont les
+Une collection reprend une extension réelle. Nuit Noire est proposée
+pour le prototype français. Séparer le JCC physique et Pocket, dont les
 variantes disponibles peuvent différer.
 
 ## Cinq paliers pour une extension
@@ -78,5 +78,5 @@ ci-dessus — « Complete set obtenu · Master set 345/353 ». Avant le premier
 palier, afficher le compteur seul. Au dernier, afficher la médaille et le total.
 
 La médaille reflète l’inventaire. Aucun succès ni gain n’est nécessaire à son
-affichage. Les noms et les visuels restent ouverts. Le [premier prototype](tickets-collection.md)
+affichage. Les noms et les visuels restent ouverts. Le [premier prototype](roadmap.md)
 commence par le catalogue, puis teste les compteurs sur des inventaires simulés.

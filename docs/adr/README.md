@@ -7,6 +7,7 @@ Une ADR consigne une décision structurante : son contexte, la décision, ses co
 - Une ADR acceptée ne se réécrit pas : on en écrit une nouvelle qui la remplace, et on passe
   l'ancienne en « remplacée par NNNN ».
 
-| N°                                  | Titre                                               | Statut  |
-| ----------------------------------- | --------------------------------------------------- | ------- |
-| [0001](0001-fondations-du-front.md) | Fondations du front : structure, outillage, qualité | Accepté |
+| N°                                  | Titre                                                           | Statut  |
+| ----------------------------------- | --------------------------------------------------------------- | ------- |
+| [0001](0001-fondations-du-front.md) | Fondations du front : structure, outillage, qualité             | Accepté |
+| [0002](0002-catalogues-tcgdex.md)   | Charger les catalogues du JCC physique et de Pocket avec TCGdex | Proposé |

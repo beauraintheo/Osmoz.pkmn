@@ -2,32 +2,15 @@
 
 [Brouillons et ordre de relecture](README.md) · Proposition à discuter
 
-## Sources à éprouver dès le premier prototype
+## Catalogue du prototype
 
-- [TCGdex](https://tcgdex.dev/fr/tcg-pocket) documente le JCC et Pocket.
-  Pour Pocket, examiner la [liste Pocket en français](https://api.tcgdex.net/v2/fr/series/tcgp)
-  et [l’extension A1](https://api.tcgdex.net/v2/fr/sets/A1). Vérifier sur les
-  fiches les identifiants, les raretés, les boosters et les images françaises.
-  Les [images](https://tcgdex.dev/fr/assets) ne suffisent pas à établir les
-  effets holographiques disponibles. Prototyper le reflet séparément.
-- [PokéAPI](https://pokeapi.co/how-tos/pokemon) complète les données d’espèce.
-  Utiliser un identifiant Pokédex lorsqu’il est disponible. Prévoir les cartes
-  Dresseur sans espèce et les cartes associées à plusieurs Pokémon.
-- Valider les réponses avec Zod dans les requêtes TanStack Query. Garder des
-  identifiants stables par catalogue, extension et carte. Distinguer les
-  données du catalogue, les règles de tirage Osmoz et les exemplaires acquis.
-  Prévoir une image absente et une indisponibilité du fournisseur.
+L’[ADR 0002 proposée](../adr/0002-catalogues-tcgdex.md) décrit le choix de
+TCGdex, les requêtes et la gestion des données manquantes.
 
-La documentation a été consultée. Les réponses réelles et la couverture des
-images restent à tester. Vérifier les conditions de réutilisation des visuels
-avant diffusion publique.
+Vérifier les conditions de réutilisation des visuels avant diffusion publique.
+Les images seules ne décrivent pas les effets holographiques.
 
-## Livrable du premier prototype
-
-Pour les [tickets du prototype](tickets-collection.md), importer une extension réelle et comparer son contenu à une liste de référence.
-ME5 est une candidate à vérifier. Produire un relevé des écarts pour les numéros,
-les secrètes, les finitions reverse, les promotions, les images et les identifiants d’espèces disponibles. Différer les appels à PokéAPI.
-Une finition inconnue ne doit pas être interprétée comme inexistante.
+## Règles de possession
 
 Distinguer le numéro de carte, la finition et la quantité détenue. Conserver
 la version du catalogue utilisée pour les compteurs. Une carte ne devient pas
