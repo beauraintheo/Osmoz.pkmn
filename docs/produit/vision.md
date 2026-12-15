@@ -1,0 +1,34 @@
+# Osmoz · Vision produit
+
+Version 0.4 · 15 décembre 2026 · [Suivi des décisions](README.md)
+
+Osmoz est une plateforme web de collection de cartes Pokémon. Chaque jour,
+je me connecte, je joue à mes mini-jeux, puis j’ouvre des boosters pour
+compléter les séries qui me tiennent à cœur.
+
+## Ce qui donne envie de revenir
+
+**Jouer.** Une partie courte peut suffire à avancer. Les défis du jour donnent
+un objectif, et un record personnel peut donner envie de refaire une partie
+même quand on a déjà gagné sa récompense.
+
+**Ouvrir.** Je peux prendre le temps de découvrir chaque illustration,
+incliner une carte pour voir ses reflets ou aller directement au résultat.
+La surprise d’une ultra-rare compte autant que le plaisir de trouver enfin
+la dernière commune.
+
+**Compléter.** Je reconnais les séries réelles, je retrouve chaque carte à sa
+place et je sais ce qu’il me manque. Une série terminée le reste. Je peux
+ensuite viser toutes ses variantes ou me lancer dans une autre collection.
+
+## Les engagements du projet
+
+- Tout le jeu se déroule dans un espace personnel accessible après connexion,
+  sur navigateur mobile et ordinateur. La page publique présente l’expérience.
+- La collection est le fil conducteur. Les mini-jeux et l’ouverture sont deux
+  moments de jeu à soigner pour eux-mêmes.
+- Le hasard garde une place importante. Chaque série doit pouvoir être
+  complétée gratuitement. Aucun paiement au lancement.
+
+Choisir une série à suivre ne détermine pas le booster reçu. Le choix du paquet,
+son attribution aléatoire ou une combinaison des deux restent à tester.
