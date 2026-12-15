@@ -1,0 +1,22 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": ["graphify-out/graph.html"],
+        "createdAt": "2026-12-15T13:02:42.134Z",
+        "reason": "Claude: fichier généré par 'graphify update', outil de dev hors application Osmoz"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": ["graphify-out/graph.html"],
+        "createdAt": "2026-12-15T13:02:42.166Z",
+        "reason": "Claude: fichier généré par 'graphify update', outil de dev hors application Osmoz"
+      }
+    ]
+  }
+}

@@ -67,6 +67,16 @@ public/                     # Fichiers servis tels quels (robots.txt…)
 - `components/`, `hooks/` et `lib/` ne connaissent ni feature ni page. Une feature ne connaît
   pas `src/pages/`.
 
+### Évolution des features
+
+- Commencer à plat. Quand plusieurs ressources ont chacune leurs requêtes,
+  schémas et transformations, les regrouper par ressource avec leurs tests
+  (voir [ADR 0003](docs/adr/0003-evolution-des-features.md)).
+- Dans `catalog`, les extensions vivent dans `sets/` et les fiches dans `cards/`.
+  Les modules communs aux deux restent à la racine. Un seul `index.ts` par feature.
+- Une feature de données peut exister sans page ni route. Les étapes liées à
+  l’interface s’appliquent à la feature qui porte l’écran.
+
 ### Code transverse
 
 Le code utilisé par plusieurs features va :

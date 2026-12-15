@@ -1,6 +1,6 @@
 # ADR 0002 — Charger les catalogues du JCC physique et de Pocket avec TCGdex
 
-- Statut : proposé
+- Statut : accepté
 - Date : 2026-12-15
 
 ## Contexte
@@ -66,6 +66,22 @@ Une fiche invalide laisse la grille consultable.
   Laisser en attente les seuls paliers dont les variantes restent inconnues.
   Ne jamais déduire une reverse de la rareté ou de l’illustration.
 
+### Mise en œuvre
+
+- `tcgdexClient.ts` lit l’URL de base dans `VITE_TCGDEX_API_URL` et lève
+  `TcgdexError` avec le statut HTTP. Une erreur 4xx ou une réponse invalide
+  n’est pas relancée. Une erreur réseau ou 5xx l’est une fois.
+- `schemas.ts` convertit les réponses en `CardSet` et `Card`. `Card` est
+  discriminée par `catalog` : `versions` pour le physique, `boosters` pour Pocket.
+  `null` signifie « inconnu », une liste vide « aucun ».
+- Une version physique a pour clé la carte, la finition, puis ses estampilles
+  et son type de foil. Le `variantId` reste une donnée fournisseur.
+- Un total positif avec une liste vide donne `availability: "unavailable"`
+  plutôt qu’une erreur : relancer la requête ne changerait rien.
+- La liste garde l’ordre renvoyé par l’API, sans tri sur le numéro.
+- `cardSetQueryOptions` et `cardQueryOptions` sont des fabriques paramétrées.
+  Leur retour est annoté, comme le prévoit l’ADR 0001.
+
 ## Alternatives écartées
 
 - **Charger toutes les fiches dans le navigateur** augmenterait le délai
@@ -79,7 +95,8 @@ Une fiche invalide laisse la grille consultable.
 
 La grille nécessite une seule requête de données. Le premier accès à une
 fiche dépend du réseau. Les tests de contrat utilisent les
-[extraits de fiches TCGdex](../../src/test/fixtures/tcgdex/me05/) hors ligne.
+[extraits TCGdex](../../src/test/fixtures/tcgdex/) hors ligne, relevés le 15 décembre 2026
+(liste `me05`, fiches `me05` et `A1`).
 Le cas sans image est simulé. Couvrir aussi les champs absents, les doublons d’identifiants et les listes vides.
 
 Avant de certifier la complétion physique, vérifier les 74 reverse et choisir

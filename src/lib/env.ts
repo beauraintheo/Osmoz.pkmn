@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const envSchema = z.object({
   VITE_APP_NAME: z.string().min(1),
+  VITE_TCGDEX_API_URL: z.url(),
 });
 
 export type Env = z.infer<typeof envSchema>;
