@@ -1,6 +1,6 @@
 # Osmoz · Ouverture et inspection
 
-[Brouillons et ordre de relecture](README.md) · Base retenue, à réévaluer au prototype
+[Fiches produit](README.md) · Base retenue, à réévaluer au prototype
 
 ## Faire de l’ouverture le moment fort
 
@@ -12,7 +12,7 @@
 | Résultat    | Distinguer une première découverte, une rareté et un doublon. Montrer la progression avant et après le tirage.                 |
 | Retour      | Retrouver la même qualité d’inspection dans la collection, avec l’origine et la date d’obtention si elles sont utiles.         |
 
-Une dernière commune qui termine la série mérite autant de soin qu’une ultra-rare.
+Une dernière commune qui termine l’extension mérite autant de soin qu’une ultra-rare.
 Tester les deux scènes, puis une ouverture composée uniquement de doublons.
 
 Prévoir des commandes au clavier, une alternative au glissement, des sons
@@ -27,16 +27,9 @@ dédiés aux reverse. Documenter la composition de chaque extension avant de
 fixer leur nombre et leurs probabilités. Le résultat crédite uniquement la
 version tirée. Une reverse peut être nouvelle même si la normale est détenue.
 
-## Le moment du « maxi-hit »
+## Essais sur mobile
 
-Idée conservée — rendre « Passer » indisponible pendant un tirage exceptionnel
-pour que le joueur devine qu’il se prépare quelque chose.
-
-Risque à tester — le bouton révèle le résultat avant la carte et peut sembler
-en panne. Essayer d’abord un reflet inhabituel sur la tranche de la pile, avec
-« Passer » toujours actif. Proposer en option « Arrêter le défilement sur les
-ultra-rares ». Le joueur peut alors révéler immédiatement la carte ou savourer
-la pause. Le mode « Tout révéler » reste immédiat.
+Voir aussi la [piste de révélation exceptionnelle](../ideas.md#tirage-exceptionnel).
 
 Prototyper la rotation du paquet, la déchirure et la révélation à une main.
 Comparer la première ouverture et la dixième. Vérifier qu’un joueur peut

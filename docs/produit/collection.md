@@ -1,10 +1,23 @@
 # Osmoz · Collection et complétion
 
-[Fiche 02](README.md) · Règle de comptage corrigée le 15 décembre 2026
+[Fiches produit](README.md) · Règle de comptage corrigée le 15 décembre 2026
 
-Une collection reprend une extension réelle. Nuit Noire est proposée
-pour le prototype français. Séparer le JCC physique et Pocket, dont les
-variantes disponibles peuvent différer.
+## Vocabulaire du catalogue
+
+Le prototype du 16 décembre 2026 affiche **Pokémon 151** (`sv03.5`), une
+extension du JCC physique en français. Une collection personnelle indique
+quels exemplaires le joueur détient.
+
+| Terme     | Sens dans Osmoz                                       | Code        | TCGdex     |
+| --------- | ----------------------------------------------------- | ----------- | ---------- |
+| Bloc      | Ensemble d’extensions, par exemple Écarlate et Violet | `Series`    | `serie`    |
+| Extension | Ensemble de cartes numérotées, par exemple 151        | `Expansion` | `set`      |
+| Carte     | Numéro et illustration au sein d’une extension        | `Card`      | `card`     |
+| Version   | Édition précise d’une carte, par exemple sa reverse   | `Variant`   | `variants` |
+
+Ce tableau fixe les termes à employer, y compris pour les concepts futurs.
+« Set » désigne un objectif de collection dans l’interface. Les catalogues
+physique et Pocket peuvent proposer des versions différentes.
 
 ## Cinq paliers pour une extension
 
@@ -21,7 +34,7 @@ Exemple fictif avec 198 numéros standard, 27 secrètes, 120 reverse existantes,
 | Set                                 | Version de référence de chaque numéro de 1/198 à 198/198.                                                    | 198 numéros           |
 | Full set                            | Ajouter les versions de référence des secrètes jusqu’à 225/198.                                              | 225 numéros           |
 | Complete set                        | Réunir les 225 versions de référence et chaque reverse effectivement produite.                               | 345 versions          |
-| Master set                          | Ajouter les promos et exclusivités liées à la série, dont les variantes holo et exclusivités de decks.       | 353 versions          |
+| Master set                          | Ajouter les promos et exclusivités liées à l’extension, dont les variantes holo et exclusivités de decks.    | 353 versions          |
 | True Master set ou Grand Master set | Ajouter les cartes trophées et de compétition associées, y compris les estampilles de classement distinctes. | 355 versions          |
 
 True et Grand désignent le même palier. Chaque version n’est comptée qu’une
@@ -54,29 +67,22 @@ Seule la deuxième copie d’une version identique est un doublon.
 | Binder set   | Collection physique dont les cartes présentent bien en classeur, indépendamment de leur aptitude à la notation. | Vocabulaire de référence, sans compteur numérique prévu.                                       |
 | Pokédex Set  | Une carte par espèce pour une liste donnée, toutes extensions confondues ou premières apparitions uniquement.   | Commencer par une génération, par exemple les numéros 1 à 151.                                 |
 
-## Collections transversales à explorer
+## Objectifs de collection
 
-Une même carte peut contribuer à plusieurs objectifs sans être consommée.
-
-- Artiste — réunir les cartes créditées à une personne sur un catalogue donné.
-- Série — terminer les extensions d’un même bloc au palier choisi.
-- Région — réunir les espèces d’un Pokédex régional précis.
-- Génération — réunir les espèces introduites dans cette génération.
-- Collections thématiques, secrètes ou débloquées par succès — prévoir un
-  compteur indépendant, éventuellement révélé au premier indice.
+Les [collections transversales](../ideas.md#collections-transversales) restent à étudier.
 
 Pour chaque objectif publié, figer la liste, indiquer comment obtenir chaque
 élément gratuitement et préserver les succès acquis. Une nouvelle promo peut
 alimenter une nouvelle édition du défi sans retirer un 100 % déjà obtenu.
 Une liste inconnue ou vide ne déclenche aucun succès.
 
-## Médaille de série
+## Médaille d’extension
 
 Inspirée des badges de profil Steam, une médaille résume le dernier palier
-atteint sur chaque série. Exemple fictif après le 42 de référence dans la grille
+atteint sur chaque extension. Exemple fictif après le 42 de référence dans la grille
 ci-dessus — « Complete set obtenu · Master set 345/353 ». Avant le premier
 palier, afficher le compteur seul. Au dernier, afficher la médaille et le total.
 
 La médaille reflète l’inventaire. Aucun succès ni gain n’est nécessaire à son
-affichage. Les noms et les visuels restent ouverts. Le [premier prototype](roadmap.md)
-commence par le catalogue, puis teste les compteurs sur des inventaires simulés.
+affichage. Les noms et les visuels restent ouverts. Les essais sur inventaires simulés figurent
+dans la [feuille de route](../roadmap.md).

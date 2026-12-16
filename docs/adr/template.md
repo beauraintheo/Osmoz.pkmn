@@ -1,20 +1,21 @@
-# ADR NNNN — Titre
+# ADR NNNN — Verbe à l’infinitif et choix technique
 
-- Statut : proposé | accepté | remplacé par NNNN
-- Date : AAAA-MM-JJ
+- Statut — Proposée
+- Date — AAAA-MM-JJ
+- Remplace — lien vers la décision antérieure, si nécessaire
 
 ## Contexte
 
-Le problème, les contraintes, ce qui pousse à décider maintenant.
+Quelle contrainte technique oblige à choisir maintenant ?
 
 ## Décision
 
-Ce qui est décidé, formulé à l'affirmative.
+Quel choix retenons-nous et pour quelle raison ?
 
 ## Alternatives écartées
 
-Les options considérées et pourquoi elles n'ont pas été retenues.
+Quelle autre approche était crédible ? Quel critère l’a départagée ?
 
 ## Conséquences
 
-Ce que ça rend plus simple, ce que ça coûte, ce qu'il faudra surveiller.
+Que gagne-t-on ? Quel coût accepte-t-on ? Quel changement justifierait de revoir ce choix ?

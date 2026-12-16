@@ -1,11 +1,15 @@
 # Osmoz · Catalogue et sauvegarde
 
-[Brouillons et ordre de relecture](README.md) · Proposition à discuter
+[Fiches produit](README.md) · Catalogue actuel et règles de sauvegarde envisagées
 
 ## Catalogue du prototype
 
-L’[ADR 0002 proposée](../adr/0002-catalogues-tcgdex.md) décrit le choix de
-TCGdex, les requêtes et la gestion des données manquantes.
+Le JCC physique en français est le seul catalogue actif. L’écran de Pokémon 151
+utilise le nom, le nombre de cartes et les illustrations fournis par TCGdex.
+Une liste annoncée mais indisponible ne signifie pas que le joueur n’a aucune carte.
+
+Voir le [choix du fournisseur](../adr/0002-catalogues-tcgdex.md) et le
+[traitement des données manquantes](../adr/0004-extensions-jcc-physique.md).
 
 Vérifier les conditions de réutilisation des visuels avant diffusion publique.
 Les images seules ne décrivent pas les effets holographiques.
@@ -43,5 +47,4 @@ Si les monnaies et objets sont retenus, conserver les mouvements de chaque
 solde, la version des règles de tirage et les effets actifs lors de l’ouverture.
 Le recyclage doit retirer les exemplaires et créditer la poussière ensemble.
 
-Le fournisseur d’authentification, le stockage et la stratégie de mise à jour
-du catalogue restent à choisir dans les [ADR](../adr/README.md).
+Les [questions techniques ouvertes](../ideas.md#catalogue-et-technique) restent à instruire.

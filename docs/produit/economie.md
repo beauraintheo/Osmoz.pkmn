@@ -1,6 +1,6 @@
 # Osmoz · Probabilités, garanties et doublons
 
-[Brouillons et ordre de relecture](README.md) · Hypothèses à simuler après le premier prototype
+[Fiches produit](README.md) · Désenchantement retenu, rendements à simuler
 
 ## Point de départ
 
@@ -30,10 +30,10 @@ en lot. Une reverse et sa version de référence restent distinctes.
 
 ## Deux monnaies à tester
 
-| Ressource | Provenance envisagée                                                               | Utilisation                                                                |
-| --------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Pièces    | Mini-jeux et défis quotidiens                                                      | Obtenir des boosters. Comparer le choix de série et le paquet aléatoire.   |
-| Poussière | Crédit de progression à chaque ouverture et désenchantement volontaire des doubles | Créer une carte manquante à un prix connu, éventuellement selon sa rareté. |
+| Ressource | Provenance envisagée                                                               | Utilisation                                                                 |
+| --------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Pièces    | Mini-jeux et défis quotidiens                                                      | Obtenir des boosters. Comparer le choix d’extension et le paquet aléatoire. |
+| Poussière | Crédit de progression à chaque ouverture et désenchantement volontaire des doubles | Créer une carte manquante à un prix connu, éventuellement selon sa rareté.  |
 
 Pour le futur prototype jouable, une partie peut donner directement un booster. Cela permet
 de tester le plaisir de jouer et d’ouvrir avant de régler deux économies.
@@ -46,7 +46,7 @@ de complétion doit permettre de cibler la dernière carte. Comparer trois règl
 
 1. Accorder un minimum de poussière par ouverture, même sans doublon. À prix
    fixe, on peut déterminer combien de boosters suffisent pour acheter la
-   dernière carte. Tester un solde commun et une jauge propre à chaque série.
+   dernière carte. Tester un solde commun et une jauge propre à chaque extension.
 2. Garantir une nouveauté après plusieurs ouvertures sans découverte. Afficher
    le seuil, les règles de remise à zéro et les effets sur les taux de référence.
 3. Proposer une boutique quotidienne de cartes manquantes. Sans délai maximal
@@ -61,7 +61,7 @@ cumuler ces systèmes avant de comprendre leurs effets séparés.
 - Recycler uniquement sur demande, en préservant un exemplaire de chaque
   finition. Montrer la quantité détruite et la poussière obtenue avant confirmation.
 - Vérifier que le recyclage d’une carte créée ne rapporte pas plus que son coût.
-- Si les boosters sont aléatoires, vérifier que les cartes des séries anciennes
+- Si les boosters sont aléatoires, vérifier que les cartes des extensions anciennes
   restent accessibles. Afficher les taux de base et ceux modifiés par un objet.
 - Simuler les profils quotidiens, occasionnels et sans défis. Mesurer les jours
   jusqu’à 50 %, 90 % et 100 %, la médiane, le 90e percentile et l’attente de

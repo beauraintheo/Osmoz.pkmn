@@ -30,7 +30,7 @@ describe("fetchTcgdex", () => {
     const error = await fetchTcgdex("/cards/me05-999").catch((caught: unknown) => caught);
 
     expect(error).toBeInstanceOf(TcgdexError);
-    expect(error).toMatchObject({ path: "/cards/me05-999", status: 404 });
+    expect(error).toMatchObject({ status: 404 });
   });
 
   it("lets network failures through", async () => {

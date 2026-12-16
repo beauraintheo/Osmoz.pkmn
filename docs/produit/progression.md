@@ -1,17 +1,17 @@
 # Osmoz · Progression, profil et réglages
 
-[Fiche 05](README.md) · À revoir avec les maquettes
+[Fiches produit](README.md) · À revoir avec les maquettes
 
 ## La journée du joueur
 
-1. Retrouver les défis du jour, les boosters disponibles et sa série suivie.
+1. Retrouver les défis du jour, les boosters disponibles et son extension suivie.
 2. Jouer une manche et voir précisément ce qu’elle rapporte.
 3. Ouvrir un booster ou le conserver. Repérer les nouveautés dans sa collection.
 4. Consulter ses succès et décider du prochain objectif.
 
 Comparer l’attribution d’un paquet aléatoire et le choix de l’extension.
 Si le choix existe, indiquer quelles cartes manquantes sont disponibles.
-Si le paquet est aléatoire, tester comment avancer sur une série précise.
+Si le paquet est aléatoire, tester comment avancer sur une extension précise.
 
 Scénario à simuler en complément des gains de jeu — créditer un booster gratuit par jour, avec une réserve
 de trois. À réserve pleine, la recharge s’arrête. Les boosters gagnés restent
@@ -20,41 +20,30 @@ de gains du nombre de parties, qui reste libre.
 
 Ces valeurs illustrent un scénario de simulation. Tester aussi des défis
 quotidiens et des événements qui rapportent des boosters sans imposer de
-série de connexions. Les règles des mini-jeux seront étudiées séparément.
+suite de connexions. Les règles des mini-jeux seront étudiées séparément.
 
 ## Ce qui rend le profil personnel
 
 - Premier essai — choisir une icône parmi les cartes obtenues. Tester un cadre
   lié à la rareté pour laisser chacun choisir son Pokémon préféré.
-- À explorer — blocs de statistiques, favoris, succès, niveau, titre, compagnon
-  lié aux Pokémon développés et cosmétiques débloqués par des objectifs.
-- Plus tard — vitrine, classeurs personnalisés, profils publics, amis,
-  classements et échanges. La monétisation reste hors du lancement.
 
-Tester l’accueil d’un compte vide, puis celui d’un habitué dont la série est
+Les [autres pistes de personnalisation](../ideas.md#profil-et-interactions-sociales) restent ouvertes.
+
+Tester l’accueil d’un compte vide, puis celui d’un habitué dont l’extension est
 complète. Dans les deux cas, vérifier que les jeux restent faciles à trouver.
 
 ## Gamification à définir ensemble ultérieurement
 
 Conserver comme pistes les cartes distinctes, les boosters ouverts, les paliers
-de série, les sélections par artiste, le Pokédex, les scores et les secrets.
+d’extension, les sélections par artiste, le Pokédex, les scores et les secrets.
 Aucun intitulé, seuil, déclencheur ou gain de succès n’est validé. Les médailles
-de série sont des indicateurs de complétion indépendants de ces futurs succès.
+d’extension sont des indicateurs de complétion indépendants de ces futurs succès.
 
 Distinguer le mini-jeu court, le défi quotidien et le challenge long, comme
-le [quiz de mémoire](roadmap.md). Pouvoir reprendre un challenge est une piste
+le [quiz de mémoire](../ideas.md#défi-mémoire). Pouvoir reprendre un challenge est une piste
 à tester lorsque les règles de jeu seront étudiées.
 
-## Objets à débloquer par succès
-
-Hors du premier prototype — un Charme Chroma pourrait augmenter la probabilité d’un
-tirage rare ou réduire les doublons. Comparer les effets séparément. Si un
-objet garantit une rare à un seuil donné, afficher ce seuil. Distinguer cette
-garantie d’une simple hausse de probabilité.
-
-Mesurer les délais avec et sans objet. Éviter de réserver l’aide contre les
-doublons aux joueurs qui ont déjà terminé la série concernée. Préserver une
-voie de complétion sans objet et afficher les chances effectives avant ouverture.
+Voir aussi les [objets à débloquer](../ideas.md#objets-de-succès).
 
 ## Page Réglages
 

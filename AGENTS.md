@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Conventions du front Osmoz. Elles s'appliquent aux humains comme aux agents (Claude, Codex,
-ChatGPT…). Le pourquoi de chaque choix est dans [docs/adr/](docs/adr/).
+ChatGPT…). Voir le [guide de documentation](docs/README.md).
 
 ## Commandes
 
@@ -19,8 +19,8 @@ ChatGPT…). Le pourquoi de chaque choix est dans [docs/adr/](docs/adr/).
 | `pnpm size`          | Budget de taille du bundle (après `pnpm build`)             |
 
 Avant de rendre la main : `pnpm check && pnpm typecheck && pnpm test && pnpm build` doit
-passer. Si l'interface change : `pnpm test:e2e` aussi. Ne jamais désactiver une règle pour faire passer un fichier : corriger le code, ou
-proposer une ADR.
+passer. Si l'interface change : `pnpm test:e2e` aussi. Ne jamais désactiver une règle pour faire passer un fichier : corriger le code ou
+proposer une évolution argumentée de la règle.
 
 ## Architecture
 
@@ -72,8 +72,11 @@ public/                     # Fichiers servis tels quels (robots.txt…)
 - Commencer à plat. Quand plusieurs ressources ont chacune leurs requêtes,
   schémas et transformations, les regrouper par ressource avec leurs tests
   (voir [ADR 0003](docs/adr/0003-evolution-des-features.md)).
-- Dans `catalog`, les extensions vivent dans `sets/` et les fiches dans `cards/`.
-  Les modules communs aux deux restent à la racine. Un seul `index.ts` par feature.
+- `expansions` est à plat tant qu'elle ne charge qu'une ressource. À l'arrivée des
+  blocs, elle devient `catalog` avec `series/` et `expansions/`. Un seul `index.ts`
+  par feature.
+- Vocabulaire du jeu : bloc (`Series`), extension (`Expansion`), carte (`Card`),
+  version (`Variant`). « Set » ne nomme que les données brutes de TCGdex.
 - Une feature de données peut exister sans page ni route. Les étapes liées à
   l’interface s’appliquent à la feature qui porte l’écran.
 
@@ -216,7 +219,7 @@ Biome).
 
 ### Internationalisation
 
-Pas d'i18n pour l'instant (voir ADR 0001, § 15). Les textes sont en français, directement dans les
+Pas d’i18n tant que le besoin multilingue reste à confirmer. Les textes sont en français, directement dans les
 composants. Le jour où le multilingue est décidé, une ADR choisit l'outil.
 
 ### Tests
@@ -271,13 +274,19 @@ une solution plus simple, plus lisible ou plus performante existe, la proposer a
 
 ### Commentaires
 
-- Le moins possible. Le code se lit par ses noms ; un choix à justifier va dans une ADR.
+- Le moins possible. Le code se lit par ses noms ; réserver les ADR aux choix techniques structurants.
 - Supprimer les commentaires parasites : paraphrase du code, étiquettes de section, récit
   d'un changement.
 - Garder les commentaires utiles écrits volontairement (`TODO`, avertissement non évident).
 
 ## Documentation
 
-- `docs/` : documentation du projet.
-- `docs/adr/` : décisions d'architecture. Une décision structurante = une ADR numérotée, à
-  partir de [docs/adr/template.md](docs/adr/template.md).
+Suivre le [guide de documentation](docs/README.md). Déposer les pistes dans le
+[carnet d’idées](docs/ideas.md), les priorités dans la [feuille de route](docs/roadmap.md)
+et les règles métier dans les [fiches produit](docs/produit/README.md).
+Garder ici les conventions de développement.
+
+Avant de créer une ADR, vérifier le [registre](docs/adr/README.md). Réserver une fiche
+à un choix technique durable dont les alternatives et les conséquences méritent
+d’être conservées. Utiliser le [modèle](docs/adr/template.md). Un changement de
+périmètre, un renommage ou la fin d’un ticket ne suffit pas à justifier une ADR.

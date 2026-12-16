@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -23,6 +22,7 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+  --album: oklch(0.973 0.007 268.5);
 }
 
 .dark {
@@ -44,6 +44,7 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+  --album: oklch(0.175 0.024 268.5);
 }
 
 @theme inline {
@@ -69,6 +70,10 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-album: var(--album);
+  --radius-card: 5% / 3.5%;
+  --aspect-card: 245 / 337;
+  --shadow-card: 0 4px 12px color-mix(in oklab, var(--foreground) 9%, transparent);
 }
 
 @layer base {

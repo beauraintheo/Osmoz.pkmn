@@ -1,11 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { WelcomePage } from "@/features/welcome";
+import {
+  type Expansion,
+  ExpansionPage,
+  expansionQueryOptions,
+  featuredExpansionId,
+} from "@/features/expansions";
 import { env } from "@/lib/env";
+import type { RouterContext } from "@/router";
 
 export const Route = createFileRoute("/")({
-  component: WelcomePage,
-  head: () => ({
-    meta: [{ title: `Accueil · ${env.VITE_APP_NAME}` }],
+  component: ExpansionPage,
+  head: ({ loaderData }) => ({
+    meta: loaderData
+      ? [
+          { title: `${loaderData.name} · ${env.VITE_APP_NAME}` },
+          {
+            content: `Parcourez les ${loaderData.cardCount} cartes de l’extension ${loaderData.name} dans l’ordre de leur numéro.`,
+            name: "description",
+          },
+        ]
+      : [],
   }),
+  loader: ({ context }: { context: RouterContext }): Promise<Expansion> =>
+    context.queryClient.query({
+      ...expansionQueryOptions(featuredExpansionId),
+      staleTime: "static",
+    }),
 });

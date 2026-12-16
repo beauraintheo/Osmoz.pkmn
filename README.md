@@ -1,6 +1,8 @@
 # Osmoz — front
 
-Application front React 19, sans back-end pour l'instant.
+Le front React affiche les cartes de Pokémon 151 depuis TCGdex. Le prototype fonctionne sans serveur applicatif Osmoz.
+
+[Documentation](docs/README.md) · [Feuille de route](docs/roadmap.md) · [Carnet d’idées](docs/ideas.md)
 
 ## Stack
 
@@ -51,7 +53,7 @@ src/
 
 Une feature n'importe une autre feature que via son `index.ts`. Aucun autre barrel.
 
-Conventions complètes : [AGENTS.md](AGENTS.md). Décisions : [docs/adr/](docs/adr/).
+Voir les [conventions de développement](AGENTS.md) et les [décisions d’architecture](docs/adr/README.md).
 
 ## Éditeur
 

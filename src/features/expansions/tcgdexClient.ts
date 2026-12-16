@@ -3,13 +3,11 @@ import { env } from "@/lib/env";
 export const tcgdexLanguage = "fr";
 
 export class TcgdexError extends Error {
-  readonly path: string;
   readonly status: number;
 
   constructor(path: string, status: number) {
     super(`TCGdex responded ${status} for ${path}`);
     this.name = "TcgdexError";
-    this.path = path;
     this.status = status;
   }
 }

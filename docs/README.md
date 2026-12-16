@@ -1,5 +1,24 @@
-# Documentation
+# Documentation Osmoz
 
-- [Produit](produit/README.md) — vision, décisions et ordre de relecture.
-- [adr/](adr/) : décisions d'architecture (Architecture Decision Records).
-- [../AGENTS.md](../AGENTS.md) : conventions de code et d'architecture.
+Le prototype affiche les cartes de **Pokémon 151**. La [feuille de route](roadmap.md)
+décrit les trois priorités en cours. La [vision produit](produit/vision.md) présente
+l’expérience visée à terme.
+
+## Où écrire ?
+
+| Besoin                                    | Document                                  | Exemple                                    |
+| ----------------------------------------- | ----------------------------------------- | ------------------------------------------ |
+| Garder une piste ou préparer un essai     | [Idées](ideas.md)                         | Comparer deux façons de filtrer les cartes |
+| Ordonner le travail retenu                | [Feuille de route](roadmap.md)            | Lister les extensions par bloc             |
+| Définir une règle du jeu                  | [Fiches produit](produit/README.md)       | Compter une reverse seule                  |
+| Expliquer un choix technique durable      | [Décisions d’architecture](adr/README.md) | Charger les extensions depuis TCGdex       |
+| Consulter une convention de développement | [AGENTS.md](../AGENTS.md)                 | Organiser les tests d’une feature          |
+| Installer et lancer le projet             | [README du dépôt](../README.md)           | Démarrer le serveur local                  |
+
+## Quand une idée avance
+
+1. Déposer la question dans les idées. Une phrase suffit.
+2. Si le travail est retenu, déplacer son objectif et son critère de validation dans la feuille de route.
+3. Quand une règle est décidée, la consigner dans la fiche correspondante. Pour un choix
+   d’architecture engageant le projet, utiliser le [modèle d’ADR](adr/template.md).
+4. Remplacer les doublons par des liens. Une tâche terminée ne nécessite aucune ADR à elle seule.
