@@ -2,17 +2,20 @@
 
 [Fiches produit](README.md) · Catalogue actuel et règles de sauvegarde envisagées
 
-## Catalogue du prototype
+## Catalogue public
 
-Le JCC physique en français est le seul catalogue actif. L’écran de Pokémon 151
-utilise le nom, le nombre de cartes et les illustrations fournis par TCGdex.
-Une liste annoncée mais indisponible ne signifie pas que le joueur n’a aucune carte.
+Le catalogue couvre le JCC physique en français. Chaque extension présente
+les cartes dans l’ordre des listes configurées. Le numéro conserve les lettres
+et les zéros initiaux. Pour certaines réimpressions, le numéro du fournisseur
+peut différer de celui imprimé sur la carte.
 
-Voir le [choix du fournisseur](../adr/0002-catalogues-tcgdex.md) et le
-[traitement des données manquantes](../adr/0004-extensions-jcc-physique.md).
+Une carte reste dans la grille si son illustration manque. Son nom et son
+numéro permettent de l’identifier. Une image absente ne dit rien de la possession
+d’un exemplaire. L’illustration seule ne suffit pas à déterminer sa finition.
 
-Vérifier les conditions de réutilisation des visuels avant diffusion publique.
-Les images seules ne décrivent pas les effets holographiques.
+Le [guide du catalogue](../catalogue.md) décrit les imports et les corrections.
+L’[ADR 0003](../adr/0003-catalogue-local.md) explique la séparation entre les
+sources externes et les données consultées par l’application.
 
 ## Règles de possession
 

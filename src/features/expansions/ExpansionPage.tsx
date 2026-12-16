@@ -14,11 +14,7 @@ export const ExpansionPage = (): ReactElement => {
           {expansion.name}
         </h1>
 
-        {expansion.availability === "available" ? (
-          <CardGrid cards={expansion.cards} />
-        ) : (
-          <output>Les cartes de cette extension ne sont pas encore disponibles.</output>
-        )}
+        <CardGrid cards={expansion.cards} />
       </div>
     </main>
   );

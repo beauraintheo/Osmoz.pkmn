@@ -101,6 +101,7 @@
         "noBarrelFile": "error"
       },
       "style": {
+        "noNestedTernary": "error",
         "noNonNullAssertion": "error",
         "noParameterAssign": "error",
         "noRestrictedImports": {
@@ -114,6 +115,7 @@
             ]
           }
         },
+        "useBlockStatements": { "level": "error", "fix": "safe" },
         "useConst": "error",
         "useFilenamingConvention": {
           "level": "error",

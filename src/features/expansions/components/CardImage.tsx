@@ -1,6 +1,6 @@
 import { type ReactElement, useState } from "react";
 
-import type { Card } from "../mappers";
+import type { Card } from "../schemas";
 
 interface CardImageProps {
   card: Card;
@@ -24,9 +24,7 @@ export const CardImage = ({ card, priority }: CardImageProps): ReactElement => {
       height={337}
       loading={priority ? "eager" : "lazy"}
       onError={(): void => setFailed(true)}
-      sizes="(min-width: 640px) 12rem, 50vw"
-      src={card.image.low}
-      srcSet={`${card.image.low} 245w, ${card.image.high} 600w`}
+      src={card.image}
       width={245}
     />
   );

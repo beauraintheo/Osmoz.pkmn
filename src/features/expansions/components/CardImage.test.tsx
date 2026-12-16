@@ -1,28 +1,21 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
-import type { Card } from "../mappers";
+import type { Card } from "../schemas";
 import { CardImage } from "./CardImage";
 
 const card: Card = {
   id: "sv03.5-001",
-  image: {
-    high: "https://img.test/001/high.webp",
-    low: "https://img.test/001/low.webp",
-  },
+  image: "/catalog/fr/images/001.webp",
   name: "Bulbizarre",
   number: "001",
 };
 
-it("propose la petite et la grande illustration selon la densité d’écran", () => {
+it("charge l’illustration locale", () => {
   render(<CardImage card={card} priority={false} />);
 
   const image = screen.getByRole("img", { name: "Bulbizarre · 001" });
-  expect(image).toHaveAttribute("src", card.image?.low);
-  expect(image).toHaveAttribute(
-    "srcset",
-    "https://img.test/001/low.webp 245w, https://img.test/001/high.webp 600w",
-  );
+  expect(image).toHaveAttribute("src", card.image);
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
 });

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 
-import type { Card } from "../mappers";
+import type { Card } from "../schemas";
 import { CardImage } from "./CardImage";
 
 const priorityCount = 6;

@@ -1,15 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 
-import type { Card } from "../mappers";
+import type { Card } from "../schemas";
 import { CardGrid } from "./CardGrid";
 
 const cards: Card[] = Array.from({ length: 8 }, (_, index) => ({
   id: `x-${index + 1}`,
-  image: {
-    high: `https://img.test/${index + 1}/high.webp`,
-    low: `https://img.test/${index + 1}/low.webp`,
-  },
+  image: `/catalog/fr/images/${index}.webp`,
   name: `Carte ${index + 1}`,
   number: String(index + 1),
 }));

@@ -11,6 +11,7 @@ const listFiles = (dir: string): string[] =>
 
 const needsTest = (file: string): boolean => {
   const name = file.split("/").at(-1) ?? "";
+
   return (
     name.endsWith(".ts") &&
     !name.endsWith(".test.ts") &&

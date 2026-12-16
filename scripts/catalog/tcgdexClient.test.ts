@@ -5,6 +5,7 @@ import { fetchTcgdex, shouldRetryTcgdex, TcgdexError } from "./tcgdexClient";
 
 const zodError = (): Error => {
   const result = z.string().safeParse(1);
+
   return result.success ? new Error("unexpected") : result.error;
 };
 

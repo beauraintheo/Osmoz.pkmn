@@ -1,4 +1,4 @@
-# ADR 0003 — Séparer les domaines métier du front
+# ADR 0002 — Séparer les domaines métier du front
 
 - Statut — Acceptée
 - Date — 2026-12-15

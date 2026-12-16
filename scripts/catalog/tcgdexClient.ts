@@ -1,4 +1,4 @@
-import { env } from "@/lib/env";
+import { env } from "../../src/lib/env.ts";
 
 export const tcgdexLanguage = "fr";
 
@@ -30,5 +30,6 @@ const maxRetries = 1;
 export const shouldRetryTcgdex = (failureCount: number, error: Error): boolean => {
   const transient =
     error instanceof TypeError || (error instanceof TcgdexError && error.status >= 500);
+
   return transient && failureCount < maxRetries;
 };

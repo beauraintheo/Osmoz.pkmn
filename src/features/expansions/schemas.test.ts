@@ -1,40 +1,21 @@
-import { describe, expect, it } from "vitest";
+import { expect, it } from "vitest";
 
-import setFixture from "@/test/fixtures/tcgdex/sv03.5/set.json";
+import { parseExpansion } from "./schemas";
 
-import { parseTcgdexSet, tcgdexCardSchema } from "./schemas";
+const card = { id: "30th-R", image: null, name: "Mew", number: "R" };
+const catalog = { cards: [card], id: "30th", name: "30ᵉ Anniversaire" };
 
-const setId = "sv03.5";
-
-describe("parseTcgdexSet", () => {
-  it("rejects duplicate card ids", () => {
-    const duplicate = { id: "me05-001", localId: "001", name: "Tropius" };
-
-    expect(() => parseTcgdexSet({ ...setFixture, cards: [duplicate, duplicate] }, setId)).toThrow(
-      "Duplicate card id",
-    );
-  });
-
-  it("rejects a card without name", () => {
-    expect(() =>
-      parseTcgdexSet({ ...setFixture, cards: [{ id: "me05-001", localId: "001" }] }, setId),
-    ).toThrow();
-  });
-
-  it("rejects a numeric card number", () => {
-    expect(() =>
-      parseTcgdexSet(
-        { ...setFixture, cards: [{ id: "me05-001", localId: 1, name: "Tropius" }] },
-        setId,
-      ),
-    ).toThrow();
-  });
+it("préserve les numéros non numériques sans confondre deux cartes du même nom", () => {
+  const cards = [card, { ...card, id: "30th-G", number: "G" }];
+  expect(parseExpansion({ ...catalog, cards }, "30th").cards).toEqual(cards);
 });
-
-describe("tcgdexCardSchema", () => {
-  it("trims the card name", () => {
-    expect(tcgdexCardSchema.parse({ id: "x-TG02", localId: "TG02", name: "  Carte  " }).name).toBe(
-      "Carte",
-    );
-  });
+it("rejette doublons, liens externes et listes vides", () => {
+  expect(() => parseExpansion({ ...catalog, cards: [card, card] }, "30th")).toThrow();
+  expect(() => parseExpansion({ ...catalog, cards: [] }, "30th")).toThrow();
+  expect(() =>
+    parseExpansion(
+      { ...catalog, cards: [{ ...card, image: "https://example.org/R.webp" }] },
+      "30th",
+    ),
+  ).toThrow();
 });

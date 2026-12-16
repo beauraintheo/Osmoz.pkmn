@@ -9,4 +9,4 @@ export type Env = z.infer<typeof envSchema>;
 
 export const parseEnv = (source: Record<string, unknown>): Env => envSchema.parse(source);
 
-export const env = parseEnv(import.meta.env);
+export const env = parseEnv(import.meta.env ?? process.env);

@@ -1,83 +1,37 @@
 import { QueryClient } from "@tanstack/react-query";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 
-import setFixture from "@/test/fixtures/tcgdex/sv03.5/set.json";
+import { expansionQueryOptions } from "./queries";
 
-import { expansionKey, expansionQueryOptions, featuredExpansionId } from "./queries";
-import { TcgdexError } from "./tcgdexClient";
-
-const createQueryClient = (): QueryClient =>
-  new QueryClient({ defaultOptions: { queries: { retryDelay: 0 } } });
-
-const stubFetch = (responses: Record<string, Response>): ReturnType<typeof vi.fn> => {
-  const fetchMock = vi.fn(
-    async (url: string) => responses[url] ?? new Response(null, { status: 404 }),
-  );
-  vi.stubGlobal("fetch", fetchMock);
-  return fetchMock;
+const catalog = {
+  cards: [{ id: "30th-R", image: null, name: "Mew", number: "R" }],
+  id: "30th",
+  name: "30ᵉ Anniversaire",
 };
-
-const setUrl = "https://api.tcgdex.net/v2/fr/sets/sv03.5";
-
+const options = expansionQueryOptions("30th");
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("expansionQueryOptions", () => {
-  it("keys the expansion by language and id", () => {
-    expect(expansionQueryOptions(featuredExpansionId).queryKey).toEqual([
-      "tcgdex",
-      "fr",
-      "expansions",
-      "sv03.5",
-    ]);
-    expect(expansionKey("sv03.5")).not.toEqual(expansionKey("me05"));
-  });
-
-  it("loads and validates the featured expansion", async () => {
-    stubFetch({ [setUrl]: Response.json(setFixture) });
-
-    const expansion = await createQueryClient().query(expansionQueryOptions(featuredExpansionId));
-
-    expect(expansion.name).toBe("151");
-    expect(expansion.cards).toHaveLength(207);
-  });
-
-  it("does not retry an invalid response", async () => {
-    const fetchMock = stubFetch({ [setUrl]: Response.json({ ...setFixture, name: "" }) });
-
-    await expect(
-      createQueryClient().query(expansionQueryOptions(featuredExpansionId)),
-    ).rejects.toThrow();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("rejects a different expansion before storing it in the cache", async () => {
-    const fetchMock = stubFetch({ [setUrl]: Response.json({ ...setFixture, id: "me04" }) });
-    const client = createQueryClient();
-    const options = expansionQueryOptions(featuredExpansionId);
-
-    await expect(client.query(options)).rejects.toThrow("Unexpected set id");
-    expect(client.getQueryData(options.queryKey)).toBeUndefined();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("does not retry malformed JSON", async () => {
-    const fetchMock = stubFetch({ [setUrl]: new Response("{") });
-
-    await expect(
-      createQueryClient().query(expansionQueryOptions(featuredExpansionId)),
-    ).rejects.toBeInstanceOf(SyntaxError);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-  });
-
-  it("retries a server error once", async () => {
-    const fetchMock = vi.fn(async () => new Response(null, { status: 503 }));
-    vi.stubGlobal("fetch", fetchMock);
-
-    await expect(
-      createQueryClient().query(expansionQueryOptions(featuredExpansionId)),
-    ).rejects.toBeInstanceOf(TcgdexError);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
+it("charge exclusivement le JSON local français", async () => {
+  const fetchMock = vi.fn(async () => Response.json(catalog));
+  vi.stubGlobal("fetch", fetchMock);
+  expect(await new QueryClient().query(options)).toEqual(catalog);
+  expect(fetchMock).toHaveBeenCalledExactlyOnceWith("/catalog/fr/30th.json", expect.anything());
+});
+it("signale un catalogue manquant même si le serveur renvoie le HTML de la SPA", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response("<html>", { headers: { "Content-Type": "text/html" } })),
+  );
+  await expect(new QueryClient().query(options)).rejects.toThrow("catalog:sync");
+});
+it("ne met pas en cache une autre extension", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => Response.json({ ...catalog, id: "30th-c" })),
+  );
+  const client = new QueryClient();
+  await expect(client.query(options)).rejects.toThrow("Unexpected expansion id");
+  expect(client.getQueryData(options.queryKey)).toBeUndefined();
 });

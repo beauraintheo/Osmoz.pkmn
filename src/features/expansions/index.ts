@@ -1,3 +1,3 @@
 export { ExpansionPage } from "./ExpansionPage";
-export type { Expansion } from "./mappers";
 export { expansionQueryOptions, featuredExpansionId } from "./queries";
+export type { Expansion } from "./schemas";

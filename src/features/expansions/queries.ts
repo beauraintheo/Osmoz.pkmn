@@ -4,35 +4,26 @@ import {
   type UnusedSkipTokenOptions,
 } from "@tanstack/react-query";
 
-import { type Expansion, toExpansion } from "./mappers";
-import { parseTcgdexSet } from "./schemas";
-import { fetchTcgdex, shouldRetryTcgdex, tcgdexLanguage } from "./tcgdexClient";
+import { type Expansion, parseExpansion } from "./schemas";
 
-export const featuredExpansionId = "sv03.5";
-
-export type ExpansionQueryKey = readonly ["tcgdex", typeof tcgdexLanguage, "expansions", string];
-
-type ExpansionQueryOptions = UnusedSkipTokenOptions<
-  Expansion,
-  Error,
-  Expansion,
-  ExpansionQueryKey
-> &
-  QueryKeyWithDataTag<ExpansionQueryKey, Expansion, Error>;
-
-export const expansionKey = (expansionId: string): ExpansionQueryKey => [
-  "tcgdex",
-  tcgdexLanguage,
-  "expansions",
-  expansionId,
-];
-
-export const expansionQueryOptions = (expansionId: string): ExpansionQueryOptions =>
+export const featuredExpansionId = "30th";
+type Key = readonly ["catalog", "fr", "expansions", string];
+type Options = UnusedSkipTokenOptions<Expansion, Error, Expansion, Key> &
+  QueryKeyWithDataTag<Key, Expansion, Error>;
+export const expansionQueryOptions = (expansionId: string): Options =>
   queryOptions({
     queryFn: async ({ signal }): Promise<Expansion> => {
-      const json = await fetchTcgdex(`/sets/${encodeURIComponent(expansionId)}`, signal);
-      return toExpansion(parseTcgdexSet(json, expansionId));
+      const response = await fetch(`/catalog/fr/${encodeURIComponent(expansionId)}.json`, {
+        signal,
+      });
+
+      if (!response.ok || response.headers.get("content-type")?.includes("text/html")) {
+        throw new Error("Catalogue local indisponible. Lancez pnpm catalog:sync puis réessayez.");
+      }
+
+      return parseExpansion(await response.json(), expansionId);
     },
-    queryKey: expansionKey(expansionId),
-    retry: shouldRetryTcgdex,
+    queryKey: ["catalog", "fr", "expansions", expansionId] as const,
+    retry: false,
+    staleTime: "static",
   });

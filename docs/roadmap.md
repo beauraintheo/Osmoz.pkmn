@@ -2,25 +2,26 @@
 
 [Documentation](README.md) · [Idées à explorer](ideas.md) · [Vision produit](produit/vision.md)
 
-## Priorités du 16 décembre 2026
+## État du prototype
 
-1. **Afficher une extension** — Le nom de l’extension et la grille de ses
-   cartes dans l’ordre de l’API. Pokémon 151 sert de première extension.
-   Afficher toutes les illustrations de la même façon permet de juger la
-   lisibilité de la grille avant de concevoir les outils de collection.
-2. **Lister toutes les extensions** — Chaque extension est rattachée à son
-   bloc. La liste mène à l’écran de l’extension.
-3. **Définir le style global de l’application** — Couleurs, typographie,
-   espacements et composants communs, en clair et en sombre.
+Le [catalogue local](catalogue.md) accepte plusieurs extensions françaises,
+chacune issue d’une ou plusieurs listes. L’accueil affiche la grille d’une
+seule extension. La présentation en liste sur mobile et en grille sur ordinateur
+a été validée lors d’un essai précédent.
 
-**État du premier écran.** La route principale affiche l’extension 151 du JCC
-physique. Le nom, le total et l’ordre des cartes viennent de TCGdex. L’affichage
-se limite au titre et à la grille. Une illustration absente laisse apparaître
-le nom et le numéro de la carte. Si la liste annoncée manque, l’écran le signale.
+## Priorités
 
-**Validation.** Vérifier les écrans à 375 et 1 440 px en clair et en sombre.
-Contrôler la lisibilité, l’accessibilité et la navigation au clavier et au toucher.
-Avant diffusion publique, vérifier les conditions de réutilisation des visuels.
+1. **Fiabiliser la publication** — Vérifier qu’un site compilé contient les
+   extensions attendues et les images référencées. Distinguer une carte sans
+   illustration d’un fichier manquant ou corrompu.
+2. **Reprendre la navigation** — Accéder aux cartes depuis la liste des
+   extensions locales et revenir à la liste sans interroger le fournisseur.
+3. **Étendre le catalogue** — Regrouper les extensions par bloc et vérifier
+   que l’ajout d’une extension reste une opération de configuration.
+
+**Validation des écrans** — Vérifier la lisibilité et la navigation au clavier
+et au toucher à 375 et 1 440 px, en clair et en sombre. Avant diffusion publique,
+contrôler les conditions de réutilisation des visuels.
 
 ## Après les trois priorités
 

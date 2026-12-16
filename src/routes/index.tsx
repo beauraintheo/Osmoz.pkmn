@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       ? [
           { title: `${loaderData.name} · ${env.VITE_APP_NAME}` },
           {
-            content: `Parcourez les ${loaderData.cardCount} cartes de l’extension ${loaderData.name} dans l’ordre de leur numéro.`,
+            content: `Parcourez les ${loaderData.cards.length} cartes de l’extension ${loaderData.name} en français.`,
             name: "description",
           },
         ]

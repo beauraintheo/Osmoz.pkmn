@@ -1,59 +1,71 @@
-# Osmoz — front
+# Osmoz
 
-Le front React affiche les cartes de Pokémon 151 depuis TCGdex. Le prototype fonctionne sans serveur applicatif Osmoz.
+Osmoz est une application web de collection de cartes Pokémon. Le prototype
+affiche les cartes d’une extension du JCC physique en français. Le catalogue
+peut contenir plusieurs extensions, chacune importée indépendamment.
 
-[Documentation](docs/README.md) · [Feuille de route](docs/roadmap.md) · [Carnet d’idées](docs/ideas.md)
-
-## Stack
-
-React 19 · Vite · TypeScript strict · pnpm · TanStack Router (file-based) · TanStack Query ·
-Tailwind CSS 4 · shadcn/ui · Zod · Biome · Vitest + Testing Library · Lefthook · GitHub Actions
+[Documentation](docs/README.md) · [Bilan](docs/bilan.md) · [Guide du catalogue](docs/catalogue.md) · [Décisions d’architecture](docs/adr/README.md)
 
 ## Démarrer
 
-Prérequis : Node 24 (`.nvmrc`), pnpm 12 (`corepack enable`).
+Utiliser Node.js 24 et pnpm 12. Les versions du projet figurent dans
+[.nvmrc](.nvmrc) et [package.json](package.json).
 
 ```bash
 pnpm install
+pnpm catalog:sync
 pnpm dev
 ```
 
-`pnpm install` installe aussi le hook pre-commit (Lefthook).
+Ouvrir [localhost:3000](http://localhost:3000). Le premier import nécessite
+un accès à TCGdex. Ensuite, `pnpm dev` suffit. Le serveur de développement
+et le build utilisent les fichiers locaux sans déclencher de synchronisation.
+
+## Catalogue
+
+Les extensions se déclarent dans [expansions.json](scripts/catalog/expansions.json).
+Le [guide du catalogue](docs/catalogue.md) explique comment ajouter une extension,
+corriger un visuel, lire le rapport et préparer un déploiement.
 
 ## Scripts
 
-| Script               | Rôle                                                        |
-| -------------------- | ----------------------------------------------------------- |
-| `pnpm dev`           | Serveur de dev, http://localhost:3000                       |
-| `pnpm build`         | Build de production                                         |
-| `pnpm typecheck`     | Vérification TypeScript                                     |
-| `pnpm check`         | Lint, format, tri des imports (Biome) et présence des tests |
-| `pnpm check:fix`     | Corrections automatiques Biome                              |
-| `pnpm test`          | Tests (Vitest)                                              |
-| `pnpm test:coverage` | Tests avec couverture                                       |
-| `pnpm test:e2e`      | Tests E2E (Playwright + axe)                                |
-| `pnpm size`          | Budget de taille du bundle                                  |
+| Commande             | Usage                                                         |
+| -------------------- | ------------------------------------------------------------- |
+| `pnpm catalog:sync`  | Mettre à jour toutes les extensions configurées               |
+| `pnpm dev`           | Démarrer Vite                                                 |
+| `pnpm check`         | Vérifier le format, le lint et la présence des tests          |
+| `pnpm check:fix`     | Appliquer les corrections sûres de Biome                      |
+| `pnpm typecheck`     | Générer les routes et vérifier les types                      |
+| `pnpm test`          | Exécuter les tests unitaires                                  |
+| `pnpm test:coverage` | Mesurer la couverture                                         |
+| `pnpm build`         | Compiler le site dans `dist/`                                 |
+| `pnpm size`          | Contrôler le budget des bundles après compilation             |
+| `pnpm test:e2e`      | Tester les parcours et l’accessibilité avec Playwright et axe |
 
-La CI lance `check`, `typecheck`, `test:coverage`, `build`, `size` et les tests E2E sur chaque
-PR.
+Avant le premier test de bout en bout, installer Chromium avec
+`pnpm exec playwright install chromium`. Lefthook installe le contrôle
+avant commit lors de `pnpm install`.
 
-Premier lancement des E2E en local : `pnpm exec playwright install chromium`.
+### Mise en forme
+
+Biome ajoute les accolades aux conditions et aux boucles, et signale les
+ternaires imbriqués. `pnpm check` vérifie sans écrire. `pnpm check:fix` applique
+les corrections automatiques, comme le pré-commit sur les fichiers indexés.
 
 ## Architecture
 
-```
-src/
-├── routes/              # Routes fines : loader + component
-├── features/<feature>/  # components/, XPage.tsx, queries.ts, schemas.ts, index.ts
-├── pages/              # Pages hors feature (404, erreur, chargement)
-├── components/         # Briques transverses
-│   └── ui/             # shadcn/ui
-└── lib/                 # Utilitaires transverses
-```
+| Emplacement                         | Responsabilité                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| [scripts/catalog](scripts/catalog/) | Importer et valider les données externes, préparer les visuels et les rapports |
+| [src/routes](src/routes/)           | Définir les routes, les métadonnées et le préchargement                        |
+| [src/features](src/features/)       | Regrouper les modèles, les requêtes et les écrans par domaine                  |
+| [src/components](src/components/)   | Partager les composants d’interface                                            |
+| [src/lib](src/lib/)                 | Centraliser les utilitaires et la configuration                                |
+| [e2e](e2e/)                         | Vérifier les parcours dans le navigateur                                       |
 
-Une feature n'importe une autre feature que via son `index.ts`. Aucun autre barrel.
-
-Voir les [conventions de développement](AGENTS.md) et les [décisions d’architecture](docs/adr/README.md).
+React rend les pages dans le navigateur. TanStack Router et TanStack Query
+partagent les données entre les routes et les écrans. Zod valide les données
+externes. Voir les [conventions de développement](AGENTS.md).
 
 ## Éditeur
 

@@ -4,6 +4,7 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
+    "catalog:sync": "node --env-file=.env --env-file-if-exists=.env.local scripts/catalog/sync.ts",
     "dev": "vite dev --port 3000",
     "build": "vite build",
     "preview": "vite preview",

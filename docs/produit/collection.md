@@ -4,15 +4,15 @@
 
 ## Vocabulaire du catalogue
 
-Le prototype du 16 décembre 2026 affiche **Pokémon 151** (`sv03.5`), une
-extension du JCC physique en français. Une collection personnelle indique
-quels exemplaires le joueur détient.
+Le catalogue décrit les cartes et leurs versions. La collection personnelle
+indique quels exemplaires le joueur détient. Une extension peut regrouper
+plusieurs listes provenant du fournisseur.
 
 | Terme     | Sens dans Osmoz                                       | Code        | TCGdex     |
 | --------- | ----------------------------------------------------- | ----------- | ---------- |
 | Bloc      | Ensemble d’extensions, par exemple Écarlate et Violet | `Series`    | `serie`    |
 | Extension | Ensemble de cartes numérotées, par exemple 151        | `Expansion` | `set`      |
-| Carte     | Numéro et illustration au sein d’une extension        | `Card`      | `card`     |
+| Carte     | Entrée identifiée au sein d’une extension             | `Card`      | `card`     |
 | Version   | Édition précise d’une carte, par exemple sa reverse   | `Variant`   | `variants` |
 
 Ce tableau fixe les termes à employer, y compris pour les concepts futurs.

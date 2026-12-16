@@ -7,6 +7,20 @@ Une ligne suffit. Pour préparer un essai, préciser ce qu’on veut apprendre e
 comment le vérifier. Quand une piste est retenue, déplacer le travail dans la
 feuille de route et la règle décidée dans la fiche concernée.
 
+## Catalogue des extensions
+
+- **Recherche et filtres** — Chercher par nom ou code sans tenir compte des
+  accents ni de la casse. Tester une recherche qui reste visible pendant
+  le défilement. Étudier les filtres avancés ensuite.
+- **Affichage** — Permettre de choisir entre liste et grille, mémoriser le choix
+  et tester deux colonnes sur mobile. Essayer de replier les blocs.
+- **Navigation** — Retrouver sa position et le focus au retour au catalogue.
+- **Changement rapide d’extension** — Réutiliser le catalogue depuis la grille
+  de cartes dans une fenêtre sur ordinateur et en plein écran sur mobile.
+  Marquer l’extension active et distinguer le survol et le focus.
+- **Progression** — Ajouter les compteurs et barres par extension et par bloc
+  une fois les règles de possession validées.
+
 ## Extension et collection
 
 - **Filtres** — Déterminer les critères utiles, leur emplacement et la façon de
@@ -30,6 +44,52 @@ feuille de route et la règle décidée dans la fiche concernée.
   pied de page à l’échelle de l’application.
 - Revoir le nom et le logo. Comparer un univers sobre et des touches de pixel art
   sur la même grille, en gardant les illustrations au premier plan.
+
+## Autonomie du catalogue français
+
+Le [guide du catalogue](catalogue.md) décrit le fonctionnement actuel.
+Les pistes suivantes restent à évaluer.
+
+### Fiabilité et publication
+
+- **Vérifier la livraison** — Sur une installation vierge, le build peut réussir
+  sans catalogue. Tester une validation de `dist/` qui refuse les JSON absents
+  et les chemins d’images cassés, tout en acceptant une carte avec `image: null`.
+- **Contrôler le cache** — Le script vérifie la présence d’un fichier. Comparer
+  son empreinte au nom attendu et tester la réparation d’un fichier corrompu.
+- **Limiter les fichiers publiés** — Séparer les images nécessaires à la restauration
+  locale des visuels référencés par les catalogues livrés. Vérifier qu’une image
+  partagée reste disponible après le retrait d’une extension.
+- **Préparer la navigation** — Générer un index léger des extensions disponibles
+  à partir des imports réussis. Éviter de charger toutes les cartes pour afficher
+  une liste ou de publier la configuration du fournisseur.
+- **Tester la restauration** — Versionner les instantanés et les corrections.
+  Vérifier la reprise après interruption entre l’écriture des fichiers d’une extension.
+
+### Enrichissement
+
+- Étendre l’audit aux blocs, dates, logos, symboles et versions des cartes.
+  Mesurer le stockage et la bande passante avant de générer des miniatures.
+- Comparer les sources autorisées, conserver la provenance des corrections et
+  signaler les lacunes à TCGdex. Étudier une correspondance entre identifiants
+  Osmoz et fournisseurs en cas de deuxième source.
+- Étudier la synchronisation planifiée, les corrections de visuels existants
+  et le traitement des suppressions signalées par l’import.
+
+### Hébergement et rendu à évaluer
+
+- **Prototype sans abonnement** — Servir les JSON et visuels depuis le disque
+  local. Tester un hébergement statique gratuit pour le front et les JSON.
+  Comparer le nombre de fichiers, le stockage et les lectures aux quotas avant
+  d’envisager du stockage objet avec CDN (par exemple Cloudflare R2).
+- **Données privées** — Garder les collections et les versions possédées hors
+  des fichiers publics. Évaluer PostgreSQL et Drizzle pour les comptes, les
+  inventaires et les tirages lorsque la sauvegarde partagée devient nécessaire.
+  Le catalogue public peut rester statique.
+- **Rendu** — Mesurer le besoin de référencement et de partage. Étudier dans
+  une ADR le pré-rendu des pages publiques avec TanStack Start, le rendu serveur
+  des pages personnalisées et les interactions côté navigateur pour les jeux
+  et les ouvertures de boosters. Le choix du rendu est indépendant de l’import.
 
 ## Catalogue et technique
 

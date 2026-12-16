@@ -71,7 +71,7 @@ public/                     # Fichiers servis tels quels (robots.txt…)
 
 - Commencer à plat. Quand plusieurs ressources ont chacune leurs requêtes,
   schémas et transformations, les regrouper par ressource avec leurs tests
-  (voir [ADR 0003](docs/adr/0003-evolution-des-features.md)).
+  (voir [ADR 0002](docs/adr/0002-evolution-des-features.md)).
 - `expansions` est à plat tant qu'elle ne charge qu'une ressource. À l'arrivée des
   blocs, elle devient `catalog` avec `series/` et `expansions/`. Un seul `index.ts`
   par feature.

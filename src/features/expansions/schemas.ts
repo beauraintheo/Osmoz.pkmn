@@ -1,32 +1,31 @@
 import { z } from "zod";
 
-const requiredText = z.string().trim().min(1);
-
-const count = z.number().int().nonnegative();
-
-export const tcgdexCardSchema = z.object({
-  id: requiredText,
-  image: z.url().optional(),
-  localId: requiredText,
-  name: requiredText,
+const text = z.string().trim().min(1);
+const id = text.regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/);
+const imagePath = z
+  .string()
+  .regex(/^\/catalog\/fr\/images\/[a-f0-9]{64}\.(webp|jpg|png)$/)
+  .nullable();
+const cardSchema = z.object({
+  id,
+  image: imagePath,
+  name: text,
+  number: text,
+  originalImage: imagePath.optional(),
 });
+export type Card = z.infer<typeof cardSchema>;
 
-export type TcgdexCard = z.infer<typeof tcgdexCardSchema>;
+const expansionSchema = z
+  .object({
+    cards: z.array(cardSchema).min(1),
+    id,
+    name: text,
+  })
+  .refine(
+    ({ cards }) => new Set(cards.map((card) => card.id)).size === cards.length,
+    "Duplicate card id",
+  );
+export type Expansion = z.infer<typeof expansionSchema>;
 
-export const tcgdexSetSchema = z.object({
-  cardCount: z.object({ total: count }),
-  cards: z
-    .array(tcgdexCardSchema)
-    .refine((cards) => new Set(cards.map((card) => card.id)).size === cards.length, {
-      message: "Duplicate card id in set",
-    }),
-  id: requiredText,
-  name: requiredText,
-});
-
-export type TcgdexSet = z.infer<typeof tcgdexSetSchema>;
-
-export const parseTcgdexSet = (json: unknown, expansionId: string): TcgdexSet =>
-  tcgdexSetSchema
-    .refine((set) => set.id === expansionId, { message: "Unexpected set id", path: ["id"] })
-    .parse(json);
+export const parseExpansion = (json: unknown, expectedId: string): Expansion =>
+  expansionSchema.refine(({ id }) => id === expectedId, "Unexpected expansion id").parse(json);

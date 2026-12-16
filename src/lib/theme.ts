@@ -14,6 +14,7 @@ const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 export const parseTheme = (value: unknown): Theme => {
   const result = themeSchema.safeParse(value);
+
   return result.success ? result.data : "system";
 };
 
