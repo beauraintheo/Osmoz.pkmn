@@ -1,10 +1,10 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 
-import type { Card } from "../schemas";
 import { CardImage } from "./CardImage";
 
-const card: Card = {
+const card: CatalogCard = {
   id: "sv03.5-001",
   image: "/catalog/fr/images/001.webp",
   name: "Bulbizarre",

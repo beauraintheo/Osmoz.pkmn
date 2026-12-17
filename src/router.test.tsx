@@ -11,15 +11,12 @@ import { router } from "./router";
 vi.mock("@tanstack/react-devtools", () => ({ TanStackDevtools: () => null }));
 vi.mock("@/components/ThemeToggle", () => ({ ThemeToggle: () => null }));
 
-it("retrouve le lien de l’extension au retour clavier", async () => {
+it("restaure le focus sur 151 au retour à la liste", async () => {
   const user = userEvent.setup();
   const queryClient = new QueryClient();
   const expansion = { id: "sv03.5", name: "151" };
 
-  queryClient.setQueryData(expansionListQueryOptions.queryKey, [
-    { id: "30th", name: "30 ans" },
-    expansion,
-  ]);
+  queryClient.setQueryData(expansionListQueryOptions.queryKey, [expansion]);
   queryClient.setQueryData(expansionQueryOptions(expansion.id).queryKey, {
     ...expansion,
     cards: [{ id: "sv03.5-001", image: null, name: "Bulbizarre", number: "001" }],
@@ -48,4 +45,7 @@ it("retrouve le lien de l’extension au retour clavier", async () => {
   const restored = await screen.findByRole("link", { name: "151" });
 
   await waitFor(() => expect(restored).toHaveFocus());
+
+  expect(restored).toHaveAttribute("href", "/extensions/sv03.5");
+  expect(screen.getByRole("link", { name: /^Accueil · / })).toHaveAttribute("href", "/");
 });

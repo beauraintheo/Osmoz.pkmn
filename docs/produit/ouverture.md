@@ -1,4 +1,4 @@
-# Osmoz · Ouverture et inspection
+# OsmozTCG · Ouverture et inspection
 
 [Fiches produit](README.md) · Base retenue, à réévaluer au prototype
 
@@ -22,7 +22,7 @@ Une interruption doit permettre de retrouver le même résultat.
 
 ## Emplacements des reverse
 
-Pour les futurs boosters Osmoz, prévoir des emplacements de fin de paquet
+Pour les futurs boosters OsmozTCG, prévoir des emplacements de fin de paquet
 dédiés aux reverse. Documenter la composition de chaque extension avant de
 fixer leur nombre et leurs probabilités. Le résultat crédite uniquement la
 version tirée. Une reverse peut être nouvelle même si la normale est détenue.

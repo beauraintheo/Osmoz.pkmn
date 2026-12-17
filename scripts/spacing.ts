@@ -141,7 +141,11 @@ const check = (file: string, write: boolean): boolean => {
 if (import.meta.main) {
   const args = process.argv.slice(2);
   const paths = args.filter((arg) => arg !== "--write");
-  const files = paths.length ? paths : globSync(["{src,scripts,e2e}/**/*.{ts,tsx}", "*.config.ts"]);
+  const files = paths.length
+    ? paths
+    : globSync(["{src,scripts,e2e,packages}/**/*.{ts,tsx}", "*.config.ts"], {
+        exclude: ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
+      });
 
   const results = files
     .filter((file) => /\.tsx?$/.test(file) && !file.endsWith("routeTree.gen.ts"))

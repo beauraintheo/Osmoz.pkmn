@@ -1,15 +1,15 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { X } from "lucide-react";
 import type { KeyboardEventHandler, ReactElement, Ref } from "react";
 
 import { cn } from "@/lib/utils";
 
-import type { Card } from "../../schemas";
 import { CardImage } from "../CardImage";
 
 import styles from "./CardPreview.module.css";
 
 interface CardPreviewProps {
-  card: Card | undefined;
+  card: CatalogCard | undefined;
   onClose: () => void;
   onNavigate: KeyboardEventHandler<HTMLButtonElement>;
   ref: Ref<HTMLDialogElement>;

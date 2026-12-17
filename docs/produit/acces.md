@@ -1,4 +1,4 @@
-# Osmoz · Accès et accueil
+# OsmozTCG · Accès et accueil
 
 [Fiches produit](README.md) · Décision validée le 15 décembre 2026
 
@@ -19,7 +19,7 @@ parties libres, la collection invitée et la fusion de sauvegardes.
 
 ## À vérifier sur mobile
 
-Depuis un lien ouvert sur téléphone, comprendre ce que propose Osmoz, créer
+Depuis un lien ouvert sur téléphone, comprendre ce que propose OsmozTCG, créer
 son compte et lancer une première partie dans le navigateur sans installation.
 Vérifier que le clavier ne masque pas les actions de connexion. Au retour, le
 joueur doit pouvoir reprendre son extension sans repasser par la présentation.

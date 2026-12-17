@@ -1,0 +1,10 @@
+<svg height="512" viewBox="0 0 128 128" width="512" xmlns="http://www.w3.org/2000/svg">
+  <title>OsmozTCG</title>
+  <rect fill="#030d39" height="96" rx="14" stroke="#fff" stroke-width="3" transform="rotate(-20 51 59)" width="76" x="13" y="11" />
+  <g transform="translate(79 72) rotate(9)">
+    <rect fill="#030d39" height="98" rx="15" stroke="#fff" stroke-width="4" width="78" x="-39" y="-49" />
+    <path d="M-31 -4V-31Q-31 -41 -21 -41H21Q31 -41 31 -31V-4C14 -4 9 -7 3 -18Q0 -24 -3 -18C-9 -7 -14 -4 -31 -4Z" fill="#f51911" />
+    <path d="M-31 4V31Q-31 41 -21 41H21Q31 41 31 31V4C14 4 9 7 3 18Q0 24 -3 18C-9 7 -14 4 -31 4Z" fill="#fff" />
+    <path d="M0 -13Q3 -3 13 0Q3 3 0 13Q-3 3 -13 0Q-3 -3 0 -13Z" fill="#fff" />
+  </g>
+</svg>

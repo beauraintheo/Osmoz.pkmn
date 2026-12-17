@@ -1,4 +1,4 @@
-# Osmoz · Progression, profil et réglages
+# OsmozTCG · Progression, profil et réglages
 
 [Fiches produit](README.md) · À revoir avec les maquettes
 

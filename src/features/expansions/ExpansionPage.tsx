@@ -13,9 +13,9 @@ export const ExpansionPage = (): ReactElement => {
   const { data: expansion } = useSuspenseQuery(expansionQueryOptions(expansionId));
 
   return (
-    <main className="min-h-dvh bg-album p-2 md:p-3 lg:p-4 xl:p-5">
+    <main className="min-w-0 bg-album p-2 md:p-3 lg:p-4 xl:p-5">
       <div className="mx-auto max-w-310">
-        <div className="mb-3 flex min-h-12 items-center gap-3 pr-14">
+        <div className="mb-3 flex min-h-12 items-center gap-3">
           <Link
             aria-label="Retour aux extensions"
             className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-card focus-visible:outline-2 focus-visible:outline-foreground"

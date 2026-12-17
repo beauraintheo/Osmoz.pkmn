@@ -1,4 +1,4 @@
-# Osmoz · Collection et complétion
+# OsmozTCG · Collection et complétion
 
 [Fiches produit](README.md) · Règle de comptage corrigée le 15 décembre 2026
 
@@ -8,7 +8,7 @@ Le catalogue décrit les cartes et leurs versions. La collection personnelle
 indique quels exemplaires le joueur détient. Une extension peut regrouper
 plusieurs listes provenant du fournisseur.
 
-| Terme     | Sens dans Osmoz                                       | Code        | TCGdex     |
+| Terme     | Sens dans OsmozTCG                                    | Code        | TCGdex     |
 | --------- | ----------------------------------------------------- | ----------- | ---------- |
 | Bloc      | Ensemble d’extensions, par exemple Écarlate et Violet | `Series`    | `serie`    |
 | Extension | Ensemble de cartes numérotées, par exemple 151        | `Expansion` | `set`      |
@@ -22,7 +22,7 @@ physique et Pocket peuvent proposer des versions différentes.
 ## Cinq paliers pour une extension
 
 Les noms des paliers sont provisoires. Chaque palier a son propre 100 %.
-Dans Osmoz, la reverse est une catégorie de tirage distincte. Elle remplit
+Dans OsmozTCG, la reverse est une catégorie de tirage distincte. Elle remplit
 uniquement sa case reverse. La version normale ne remplit que sa propre case.
 La rareté de tirage et la version détenue doivent pouvoir être distinguées.
 

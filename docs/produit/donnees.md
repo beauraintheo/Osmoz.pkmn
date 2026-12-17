@@ -1,4 +1,4 @@
-# Osmoz · Catalogue et sauvegarde
+# OsmozTCG · Catalogue et sauvegarde
 
 [Fiches produit](README.md) · Catalogue actuel et règles de sauvegarde envisagées
 

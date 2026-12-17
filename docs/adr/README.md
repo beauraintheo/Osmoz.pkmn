@@ -13,13 +13,7 @@ et les [priorités produit](../roadmap.md) évoluent séparément.
 | [0001](0001-fondations-du-front.md)    | Rendre le front React dans le navigateur         | Le site peut être servi par un hébergement statique.      |
 | [0002](0002-evolution-des-features.md) | Séparer les domaines métier du front             | Le catalogue reste indépendant des possessions du joueur. |
 | [0003](0003-catalogue-local.md)        | Séparer l’import du catalogue de sa consultation | Les écrans consomment des fichiers locaux validés.        |
-
-## Historique du catalogue
-
-Le 15 décembre 2026, le navigateur interrogeait directement TCGdex pour
-limiter les besoins de déploiement. Le 16 décembre, la validation des réponses
-et leur conversion en modèles Osmoz ont été intégrées à l’import local.
-L’[ADR 0003](0003-catalogue-local.md) rassemble ces choix et leurs conséquences.
+| [0004](0004-livrables-independants.md) | Servir le catalogue hors du build du front       | Le front et le catalogue se publient séparément.          |
 
 ## Quand ouvrir une ADR ?
 

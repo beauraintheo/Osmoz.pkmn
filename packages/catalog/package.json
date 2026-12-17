@@ -1,0 +1,16 @@
+{
+  "name": "@osmoztcg/catalog",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/client.ts",
+    "./schemas": "./src/schemas.ts",
+    "./node": {
+      "types": "./node/list.ts",
+      "node": "./node/list.ts"
+    }
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

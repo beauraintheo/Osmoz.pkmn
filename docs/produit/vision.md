@@ -1,11 +1,11 @@
-# Osmoz · Vision produit
+# OsmozTCG · Vision produit
 
 [Fiches produit](README.md) · Vision cible du 17 décembre 2026
 
 Le [prototype actuel](../roadmap.md) permet de consulter une extension. Le parcours
 ci-dessous décrit l’expérience visée à terme.
 
-Osmoz est une plateforme web de collection de cartes Pokémon. Chaque jour,
+OsmozTCG est une plateforme web de collection de cartes Pokémon. Chaque jour,
 je me connecte, je joue à mes mini-jeux, puis j’ouvre des boosters pour
 compléter les extensions qui me tiennent à cœur.
 

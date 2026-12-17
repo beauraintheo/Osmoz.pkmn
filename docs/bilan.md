@@ -2,27 +2,14 @@
 
 [Documentation](README.md) · [Décisions d’architecture](adr/README.md) · [Feuille de route](roadmap.md)
 
-## État au 16 décembre 2026
+## État au 17 décembre 2026
 
-L’accueil affiche les 191 cartes du **30ᵉ Anniversaire** en français.
-Le navigateur charge les fiches et les illustrations depuis le site.
-Une carte sans image reste identifiable par son nom et son numéro.
-L’extension **151** est également importée. Le choix de l’extension depuis
-l’interface reste à intégrer.
+L’accueil propose uniquement **151** (`sv03.5`, code MEW). L’export français a vérifié
+207 cartes illustrées et un logo. La grille s’ouvre depuis la liste et permet de revenir
+à celle-ci. Les imports passent par les [commandes locales](catalogue.md).
 
-### Résultats de l’import local
-
-| Extension        |  Fiches | Cartes illustrées | Images manquantes |
-| ---------------- | ------: | ----------------: | ----------------: |
-| 30ᵉ Anniversaire |     191 |               158 |                33 |
-| 151              |     207 |               207 |                 0 |
-| **Total**        | **398** |           **365** |            **33** |
-
-Les 33 visuels manquants concernent les trois Mew RGB et les 30 réimpressions.
-Le dernier rapport local indique de réessayer les Mew en ligne. Pour les
-réimpressions, les données importées ne contiennent aucune URL d’image.
-Ces chiffres décrivent un import précis. Après une nouvelle synchronisation,
-consulter les rapports décrits dans le [guide du catalogue](catalogue.md).
+Le [gestionnaire local](poc/catalogue.md) est retiré. Le site conserve le symbole
+des deux cartes. [Ozzy et la Ball](poc/identite.md) restent des essais graphiques.
 
 ## Étapes réalisées
 

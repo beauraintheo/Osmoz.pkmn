@@ -1,9 +1,9 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { type ReactElement, useId, useRef } from "react";
 
 import { useInputMode } from "@/hooks/useInputMode";
 import { cn } from "@/lib/utils";
 
-import type { Card } from "../../schemas";
 import { useCardNavigation } from "../../useCardNavigation";
 import { CardImage } from "../CardImage";
 import { CardPreview } from "../CardPreview/CardPreview";
@@ -13,7 +13,7 @@ import styles from "./CardGrid.module.css";
 const priorityCount = 6;
 
 interface CardGridProps {
-  cards: Card[];
+  cards: CatalogCard[];
 }
 
 export const CardGrid = ({ cards }: CardGridProps): ReactElement => {

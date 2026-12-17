@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
+import pokemon151 from "../packages/catalog/node/fixtures/151.json" with { type: "json" };
+
 const checkAccessibility = async (page: Page): Promise<void> => {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
@@ -12,20 +14,20 @@ const checkAccessibility = async (page: Page): Promise<void> => {
 test("affiche le catalogue local sans accès à TCGdex", async ({ page }) => {
   const requests: string[] = [];
   const cards = [
-    { id: "30th-R", image: null, name: "Mew", number: "R" },
-    { id: "30th-c-001", image: null, name: "Pikachu", number: "001" },
+    { id: "sv03.5-151", image: null, name: "Mew", number: "151" },
+    { id: "sv03.5-025", image: null, name: "Pikachu", number: "025" },
   ];
 
   page.on("request", (request) => requests.push(request.url()));
 
-  await page.route("**/catalog/fr/30th.json", (route) =>
-    route.fulfill({ json: { cards, id: "30th", name: "30ᵉ Anniversaire" } }),
+  await page.route("**/catalog/fr/sv03.5.json", (route) =>
+    route.fulfill({ json: { cards, id: "sv03.5", name: "151" } }),
   );
 
-  await page.goto("/extensions/30th");
+  await page.goto("/extensions/sv03.5");
 
-  await expect(page.getByRole("heading", { level: 1, name: "30ᵉ Anniversaire" })).toBeVisible();
-  await expect(page).toHaveTitle(/^30ᵉ Anniversaire · /);
+  await expect(page.getByRole("heading", { level: 1, name: "151" })).toBeVisible();
+  await expect(page).toHaveTitle(/^151 · /);
   await expect(page.getByRole("listitem")).toHaveCount(2);
   await expect(page.getByText("Mew")).toBeVisible();
 
@@ -36,17 +38,17 @@ test("affiche le catalogue local sans accès à TCGdex", async ({ page }) => {
 
 test("adapte les colonnes et les gouttières à la largeur de l’écran", async ({ page }) => {
   const cards = Array.from({ length: 7 }, (_, index) => ({
-    id: `30th-${index}`,
+    id: `sv03.5-${index}`,
     image: null,
     name: "Noadkoko d’Alola",
     number: String(index),
   }));
 
-  await page.route("**/catalog/fr/30th.json", (route) =>
-    route.fulfill({ json: { cards, id: "30th", name: "30ᵉ Anniversaire" } }),
+  await page.route("**/catalog/fr/sv03.5.json", (route) =>
+    route.fulfill({ json: { cards, id: "sv03.5", name: "151" } }),
   );
 
-  await page.goto("/extensions/30th");
+  await page.goto("/extensions/sv03.5");
 
   const grid = page.getByRole("list", { name: "Cartes de l’extension" });
 
@@ -72,16 +74,56 @@ test("adapte les colonnes et les gouttières à la largeur de l’écran", async
   }
 });
 
+const mock151 = async (page: Page): Promise<void> => {
+  const image = `/catalog/fr/images/${"a".repeat(64)}.webp`;
+  const expansion = { id: "sv03.5", name: "151" };
+
+  await page.route("**/catalog/fr/expansions.json", (route) =>
+    route.fulfill({ json: [{ code: "MEW", logo: image, ...expansion }] }),
+  );
+
+  await page.route("**/catalog/fr/sv03.5.json", (route) =>
+    route.fulfill({
+      json: {
+        ...expansion,
+        cards: pokemon151.cards.map(({ id, localId, name }) => ({
+          id,
+          image,
+          name,
+          number: localId,
+        })),
+      },
+    }),
+  );
+
+  await page.route("**/catalog/fr/images/*", (route) =>
+    route.fulfill({
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="245" height="337"/>',
+      contentType: "image/svg+xml",
+    }),
+  );
+};
+
 for (const [colorScheme, width, height] of [
   ["light", 390, 844],
   ["dark", 1440, 900],
 ] as const) {
   test(`agrandit la carte et revient à la grille en thème ${colorScheme}`, async ({ page }) => {
+    await mock151(page);
     await page.emulateMedia({ colorScheme });
     await page.setViewportSize({ height, width });
-    await page.goto("/extensions/30th");
+    await page.goto("/");
 
-    const trigger = page.getByRole("button", { name: "Agrandir Noeunoeuf · 001" });
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(1);
+
+    await page.getByRole("link", { name: "151" }).click();
+
+    const brand = page.getByRole("banner").getByRole("img");
+
+    await expect(brand).toBeVisible();
+    await expect(brand).toHaveJSProperty("naturalWidth", 576);
+
+    const trigger = page.getByRole("button", { name: "Agrandir Bulbizarre · 001" });
     const tile = page.getByRole("listitem").filter({ has: trigger });
 
     await trigger.hover();
@@ -96,7 +138,7 @@ for (const [colorScheme, width, height] of [
     await page.keyboard.press("Enter");
 
     const dialog = page.getByRole("dialog", { name: "Aperçu de la carte" });
-    const image = dialog.getByRole("img", { name: "Noeunoeuf · 001" });
+    const image = dialog.getByRole("img", { name: "Bulbizarre · 001" });
 
     await expect(image).toBeVisible();
 
@@ -135,34 +177,7 @@ for (const [colorScheme, width, height] of [
 }
 
 test("parcourt le catalogue au clavier et retrouve le lien actif au retour", async ({ page }) => {
-  const image = `/catalog/fr/images/${"a".repeat(64)}.webp`;
-  const expansion = { id: "sv03.5", name: "151" };
-
-  await page.route("**/catalog/fr/expansions.json", (route) =>
-    route.fulfill({ json: [{ code: "MEW", logo: image, ...expansion }] }),
-  );
-
-  await page.route("**/catalog/fr/sv03.5.json", (route) =>
-    route.fulfill({
-      json: {
-        ...expansion,
-        cards: Array.from({ length: 7 }, (_, i) => ({
-          id: `card-${i}`,
-          image,
-          name: "Carte",
-          number: String(i + 1),
-        })),
-      },
-    }),
-  );
-
-  await page.route("**/catalog/fr/images/*", (route) =>
-    route.fulfill({
-      body: '<svg xmlns="http://www.w3.org/2000/svg" width="245" height="337"/>',
-      contentType: "image/svg+xml",
-    }),
-  );
-
+  await mock151(page);
   await page.setViewportSize({ height: 844, width: 390 });
   await page.goto("/");
 
@@ -183,6 +198,10 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
   await checkAccessibility(page);
 
   await page.keyboard.press("Tab");
+
+  await expect(page.getByRole("banner").getByRole("link")).toBeFocused();
+
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
 
   await expect(link).toBeFocused();
@@ -196,9 +215,9 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
 
   await page.keyboard.press("Tab");
 
-  const first = page.getByRole("button", { name: "Agrandir Carte · 1" });
+  const first = page.getByRole("button", { name: "Agrandir Bulbizarre · 001" });
   const firstTile = page.getByRole("listitem").filter({ has: first });
-  const second = page.getByRole("button", { name: "Agrandir Carte · 2" });
+  const second = page.getByRole("button", { name: "Agrandir Herbizarre · 002" });
   const secondTile = page.getByRole("listitem").filter({ has: second });
 
   await expect(first).toBeFocused();
@@ -218,9 +237,9 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
   await expect(
     page
       .getByRole("listitem")
-      .filter({ has: page.getByRole("button", { name: "Agrandir Carte · 4" }) }),
+      .filter({ has: page.getByRole("button", { name: "Agrandir Salamèche · 004" }) }),
   ).toHaveCSS("outline-style", "solid");
-  await expect(page.getByRole("button", { name: "Agrandir Carte · 4" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Agrandir Salamèche · 004" })).toBeFocused();
 
   await page.keyboard.press("Space");
 
@@ -228,11 +247,13 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
 
   await page.keyboard.press("ArrowRight");
 
-  await expect(page.getByRole("dialog").getByRole("img", { name: "Carte · 5" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByRole("img", { name: "Reptincel · 005" }),
+  ).toBeVisible();
 
   await page.keyboard.press("Escape");
 
-  await expect(page.getByRole("button", { name: "Agrandir Carte · 5" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Agrandir Reptincel · 005" })).toBeFocused();
 
   await page.keyboard.press("Shift+Tab");
 

@@ -3,7 +3,6 @@ node_modules
 
 # Build output
 dist
-/dist-front/
 /dist-catalog/
 /dist-catalog.tmp-*/
 
@@ -16,7 +15,10 @@ coverage
 playwright-report
 test-results
 
-# Environment (secrets and overrides only: .env holds non-secret defaults)
+# Environment
+.env
+.env.*
+!.env.example
 *.local
 
 # Tooling
@@ -27,4 +29,6 @@ graphify-out/
 
 # Local catalog sources, corrections and generated media
 /catalog.local/
-/public/catalog/
+
+# Generated images
+generated_images/

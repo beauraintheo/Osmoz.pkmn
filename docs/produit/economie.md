@@ -1,4 +1,4 @@
-# Osmoz · Probabilités, garanties et doublons
+# OsmozTCG · Probabilités, garanties et doublons
 
 [Fiches produit](README.md) · Désenchantement retenu, rendements à simuler
 
@@ -6,7 +6,7 @@
 
 Choisir une extension réelle. Relever les cartes admissibles par booster,
 les emplacements, les probabilités publiées et leur source datée. Marquer
-séparément les estimations et les règles Osmoz. Ne pas déduire un taux du seul
+séparément les estimations et les règles OsmozTCG. Ne pas déduire un taux du seul
 symbole de rareté. La durée de complétion est d’abord un résultat à mesurer.
 
 ### Hasard et dernière carte

@@ -9,8 +9,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { title: `Extensions · ${env.VITE_APP_NAME}` },
       {
-        content:
-          "Découvrez les extensions Pokémon disponibles en français et parcourez leurs cartes.",
+        content: "Découvrez les cartes de l’extension Pokémon 151 en français.",
         name: "description",
       },
     ],

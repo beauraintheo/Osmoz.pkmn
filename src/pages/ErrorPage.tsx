@@ -7,7 +7,7 @@ export const ErrorPage = ({ error }: ErrorComponentProps): ReactElement => {
   const router = useRouter();
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8" role="alert">
+    <main className="flex flex-col items-center justify-center gap-4 p-8" role="alert">
       <h1 className="font-bold text-2xl">Une erreur est survenue</h1>
 
       <p className="text-muted-foreground">

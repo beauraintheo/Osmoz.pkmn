@@ -1,13 +1,12 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { type ComponentProps, type ReactElement, useState } from "react";
-
-import type { Card } from "../schemas";
 
 interface CardImageProps {
   buttonProps?: Pick<
     ComponentProps<"button">,
     "aria-describedby" | "onFocus" | "onKeyDown" | "tabIndex"
   >;
-  card: Card;
+  card: CatalogCard;
   onFailure?: () => void;
   onPreview?: () => void;
   priority: boolean;

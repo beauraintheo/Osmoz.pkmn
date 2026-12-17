@@ -2,10 +2,11 @@
 
 - Statut — Acceptée
 - Date — 2026-12-16
-- Historique — [Évolution du catalogue](README.md#historique-du-catalogue)
+- Complétée par — [ADR 0004](0004-livrables-independants.md)
 
 ## Contexte
 
+Jusqu’au 15 décembre 2026, le navigateur interrogeait directement TCGdex.
 Le catalogue est commun à tous les visiteurs. Une extension peut agréger
 plusieurs listes externes et certaines cartes restent valides sans illustration.
 Une panne du fournisseur ou une modification de son format ne doit pas rendre
@@ -15,9 +16,13 @@ inaccessible une extension déjà importée.
 
 Préparer le catalogue avant sa consultation. Le registre associe chaque extension
 à une ou plusieurs sources ordonnées. L’importateur valide les réponses à l’entrée
-avec Zod et les convertit dans le [vocabulaire Osmoz](../produit/collection.md).
+avec Zod et les convertit dans le [vocabulaire OsmozTCG](../produit/collection.md).
 Le navigateur valide à son tour le JSON local avant de le mettre en cache.
 
+Le package privé `@osmoztcg/catalog` partage les schémas entre le client et
+l’importateur. Le catalogue français utilise un registre unique. L’identifiant de
+l’extension suffit pour retrouver sa fiche. La séparation par langue reste une
+[piste à évaluer](../poc/multilingue.md).
 Chaque extension possède son propre JSON. L’identifiant de carte sert à rapprocher
 les imports successifs. Le numéro local reste une chaîne pour conserver les
 zéros initiaux et les valeurs non numériques. La perte d’une carte connue bloque

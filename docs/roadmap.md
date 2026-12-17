@@ -2,41 +2,19 @@
 
 [Documentation](README.md) · [Idées à explorer](ideas.md) · [Vision produit](produit/vision.md)
 
-## État du prototype
+L’état actuel est décrit dans le [bilan](bilan.md).
 
-Le [catalogue local](catalogue.md) accepte plusieurs extensions françaises,
-chacune issue d’une ou plusieurs listes. L’accueil affiche la grille d’une
-seule extension. La présentation en liste sur mobile et en grille sur ordinateur
-a été validée lors d’un essai précédent.
+## Périmètre actuel
 
-## Priorités
+- Ouvrir 151 depuis la liste, consulter ses 207 cartes et retrouver le focus au retour.
+- Vérifier l’agrandissement et la fermeture d’une carte sur mobile et ordinateur,
+  au clavier et au toucher, dans les deux thèmes.
+- Conserver une [publication](publication.md) reproductible avec les seuls fichiers de 151.
 
-1. **Fiabiliser la publication** — Vérifier qu’un site compilé contient les
-   extensions attendues et les images référencées. Distinguer une carte sans
-   illustration d’un fichier manquant ou corrompu.
-2. **Reprendre la navigation** — Accéder aux cartes depuis la liste des
-   extensions locales et revenir à la liste sans interroger le fournisseur.
-3. **Étendre le catalogue** — Regrouper les extensions par bloc et vérifier
-   que l’ajout d’une extension reste une opération de configuration.
+Les prochaines étapes de l’interface restent à définir. À l’arrivée des comptes,
+reprendre la [piste de gestion des imports et de la disponibilité](poc/catalogue.md).
 
-### Valider la navigation du catalogue
-
-1. **Mobile à 375 px.** Parcourir les extensions de la plus récente à la plus
-   ancienne. Chaque ligne affiche le nom et le nombre de cartes. Toucher la
-   ligne ouvre une grille de trois cartes par rangée.
-   Revenir à la liste à la même position via le bouton de retour de la page
-   ou du navigateur.
-2. **Écrans intermédiaires.** Élargir la fenêtre et vérifier que les cartes
-   passent progressivement de trois à six colonnes sans défilement horizontal.
-3. **Grand écran à 1 440 px.** Présenter les extensions en grille, dans le même
-   ordre. Ouvrir une extension au clavier, vérifier les six cartes par rangée
-   et retrouver le focus sur l’extension choisie au retour.
-
-Vérifier ces parcours en clair et en sombre, y compris avec des illustrations
-manquantes. Avant diffusion publique, contrôler les conditions de réutilisation
-des visuels.
-
-## Après les trois priorités
+## Pistes pour la suite
 
 L’ordre de la suite reste à arbitrer. Les lots ci-dessous décrivent les dépendances
 du parcours envisagé, sans engagement de calendrier. Le premier jalon jouable

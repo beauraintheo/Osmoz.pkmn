@@ -4,3 +4,4 @@ allowBuilds:
   lightningcss: true
 packages:
   - .
+  - packages/*

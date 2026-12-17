@@ -1,11 +1,11 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 
-import type { Card } from "../../schemas";
 import { CardGrid } from "./CardGrid";
 
-const cards: Card[] = Array.from({ length: 8 }, (_, index) => ({
+const cards: CatalogCard[] = Array.from({ length: 8 }, (_, index) => ({
   id: `x-${index + 1}`,
   image: `/catalog/fr/images/${index}.webp`,
   name: `Carte ${index + 1}`,

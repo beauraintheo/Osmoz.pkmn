@@ -1,15 +1,17 @@
 {
-  "name": "osmoz-pkmn",
+  "name": "osmoztcg",
   "private": true,
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "catalog:sync": "node --env-file=.env --env-file-if-exists=.env.local scripts/catalog/cli.ts",
+    "catalog:list": "node --env-file=.env --env-file-if-exists=.env.local packages/catalog/node/selection.ts list",
+    "catalog:add": "node --env-file=.env --env-file-if-exists=.env.local packages/catalog/node/selection.ts add",
+    "catalog:sync": "node --env-file=.env --env-file-if-exists=.env.local packages/catalog/node/cli.ts",
     "dev": "vite dev --port 3000",
     "build": "vite build",
-    "build:front": "vite build --mode front",
-    "build:catalog": "node scripts/catalog/exportCatalog.ts",
-    "build:release": "pnpm build:catalog && pnpm build:front",
+    "build:catalog": "node packages/catalog/node/exportCatalog.ts",
+    "build:release": "pnpm build:catalog && pnpm build",
+    "package:release": "pnpm build:release && mkdir -p release.local && (cd dist && zip -qXr - .) > release.local/front.zip.tmp && (cd dist-catalog && zip -qXr - .) > release.local/catalog.zip.tmp && mv release.local/front.zip.tmp release.local/front.zip && mv release.local/catalog.zip.tmp release.local/catalog.zip",
     "preview": "vite preview",
     "typecheck": "tsr generate && tsc --noEmit",
     "check": "biome check && node scripts/spacing.ts && pnpm check:tests",
@@ -24,6 +26,7 @@
     "size": "size-limit"
   },
   "dependencies": {
+    "@osmoztcg/catalog": "workspace:*",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "0.10.15",
     "@tanstack/react-query": "^5.108.7",

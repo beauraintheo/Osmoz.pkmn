@@ -1,29 +1,20 @@
-import { existsSync, readdirSync } from "node:fs";
-import { join, relative } from "node:path";
+import { existsSync, globSync } from "node:fs";
+import { basename, relative } from "node:path";
 
-const ROOTS = ["src/features", "src/hooks", "src/lib"];
+const files = globSync("{src/features,src/hooks,src/lib,scripts/vite,packages}/**/*.ts", {
+  exclude: ["**/node_modules/**", "**/dist/**", "**/coverage/**"],
+});
 const EXEMPT = new Set(["index.ts"]);
 
-const listFiles = (dir: string): string[] =>
-  readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory() ? listFiles(join(dir, entry.name)) : [join(dir, entry.name)],
-  );
-
 const needsTest = (file: string): boolean => {
-  const name = file.split("/").at(-1) ?? "";
+  const name = basename(file);
 
-  return (
-    name.endsWith(".ts") &&
-    !name.endsWith(".test.ts") &&
-    !name.endsWith(".d.ts") &&
-    !EXEMPT.has(name)
-  );
+  return !name.endsWith(".test.ts") && !name.endsWith(".d.ts") && !EXEMPT.has(name);
 };
 
 const testPathOf = (file: string): string => file.replace(/\.ts$/, ".test.ts");
 
-const missing = ROOTS.filter(existsSync)
-  .flatMap(listFiles)
+const missing = files
   .filter(needsTest)
   .filter((file) => !existsSync(testPathOf(file)))
   .map((file) => `  - ${relative(process.cwd(), file)}`);

@@ -7,6 +7,12 @@ Une ligne suffit. Pour préparer un essai, préciser ce qu’on veut apprendre e
 comment le vérifier. Quand une piste est retenue, déplacer le travail dans la
 feuille de route et la règle décidée dans la fiche concernée.
 
+## POC en attente
+
+- [Langues des cartes](poc/multilingue.md) — Vérifier comment suivre une collection dans plusieurs éditions avant de réintroduire le choix de langue.
+- [Administration après connexion](poc/catalogue.md) — Choisir les blocs et extensions à importer, contrôler les données puis gérer leur disponibilité.
+- [Ozzy et la Ball](poc/identite.md) — Comparer ces pistes au symbole des deux cartes avant toute réintégration.
+
 ## Catalogue des extensions
 
 - **Recherche et filtres** — Chercher par nom ou code sans tenir compte des
@@ -52,17 +58,8 @@ Les pistes suivantes restent à évaluer.
 
 ### Fiabilité et publication
 
-- **Vérifier la livraison** — Sur une installation vierge, le build peut réussir
-  sans catalogue. Tester une validation de `dist/` qui refuse les JSON absents
-  et les chemins d’images cassés, tout en acceptant une carte avec `image: null`.
-- **Contrôler le cache** — Le script vérifie la présence d’un fichier. Comparer
-  son empreinte au nom attendu et tester la réparation d’un fichier corrompu.
-- **Limiter les fichiers publiés** — Séparer les images nécessaires à la restauration
-  locale des visuels référencés par les catalogues livrés. Vérifier qu’une image
-  partagée reste disponible après le retrait d’une extension.
-- **Préparer la navigation** — Générer un index léger des extensions disponibles
-  à partir des imports réussis. Éviter de charger toutes les cartes pour afficher
-  une liste ou de publier la configuration du fournisseur.
+- **Contrôler le cache** — L’export vérifie l’empreinte des images publiées,
+  pas la synchronisation. Tester la réparation d’un fichier corrompu en local.
 - **Tester la restauration** — Versionner les instantanés et les corrections.
   Vérifier la reprise après interruption entre l’écriture des fichiers d’une extension.
 
@@ -72,7 +69,7 @@ Les pistes suivantes restent à évaluer.
   Mesurer le stockage et la bande passante avant de générer des miniatures.
 - Comparer les sources autorisées, conserver la provenance des corrections et
   signaler les lacunes à TCGdex. Étudier une correspondance entre identifiants
-  Osmoz et fournisseurs en cas de deuxième source.
+  OsmozTCG et fournisseurs en cas de deuxième source.
 - Étudier la synchronisation planifiée, les corrections de visuels existants
   et le traitement des suppressions signalées par l’import.
 

@@ -1,7 +1,7 @@
+import type { CatalogCard } from "@osmoztcg/catalog/schemas";
 import { type KeyboardEvent, type RefObject, useRef, useState } from "react";
 
 import { cardDestination } from "./cardNavigation";
-import type { Card } from "./schemas";
 
 interface CardNavigation {
   closePreview: () => void;
@@ -10,12 +10,12 @@ interface CardNavigation {
   navigate: (event: KeyboardEvent<HTMLButtonElement>, index: number) => void;
   navigatePreview: (event: KeyboardEvent<HTMLButtonElement>) => void;
   openPreview: (index: number) => void;
-  selected: Card | undefined;
+  selected: CatalogCard | undefined;
   setActive: (index: number) => void;
   tabStop: number | undefined;
 }
 
-export const useCardNavigation = (cards: Card[]): CardNavigation => {
+export const useCardNavigation = (cards: CatalogCard[]): CardNavigation => {
   const grid = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState<string[]>([]);
