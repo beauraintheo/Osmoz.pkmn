@@ -19,9 +19,22 @@ a été validée lors d’un essai précédent.
 3. **Étendre le catalogue** — Regrouper les extensions par bloc et vérifier
    que l’ajout d’une extension reste une opération de configuration.
 
-**Validation des écrans** — Vérifier la lisibilité et la navigation au clavier
-et au toucher à 375 et 1 440 px, en clair et en sombre. Avant diffusion publique,
-contrôler les conditions de réutilisation des visuels.
+### Valider la navigation du catalogue
+
+1. **Mobile à 375 px.** Parcourir les extensions de la plus récente à la plus
+   ancienne. Chaque ligne affiche le nom et le nombre de cartes. Toucher la
+   ligne ouvre une grille de trois cartes par rangée.
+   Revenir à la liste à la même position via le bouton de retour de la page
+   ou du navigateur.
+2. **Écrans intermédiaires.** Élargir la fenêtre et vérifier que les cartes
+   passent progressivement de trois à six colonnes sans défilement horizontal.
+3. **Grand écran à 1 440 px.** Présenter les extensions en grille, dans le même
+   ordre. Ouvrir une extension au clavier, vérifier les six cartes par rangée
+   et retrouver le focus sur l’extension choisie au retour.
+
+Vérifier ces parcours en clair et en sombre, y compris avec des illustrations
+manquantes. Avant diffusion publique, contrôler les conditions de réutilisation
+des visuels.
 
 ## Après les trois priorités
 

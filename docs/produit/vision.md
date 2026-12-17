@@ -1,6 +1,6 @@
 # Osmoz · Vision produit
 
-[Fiches produit](README.md) · Vision cible du 15 décembre 2026
+[Fiches produit](README.md) · Vision cible du 17 décembre 2026
 
 Le [prototype actuel](../roadmap.md) permet de consulter une extension. Le parcours
 ci-dessous décrit l’expérience visée à terme.
@@ -8,6 +8,18 @@ ci-dessous décrit l’expérience visée à terme.
 Osmoz est une plateforme web de collection de cartes Pokémon. Chaque jour,
 je me connecte, je joue à mes mini-jeux, puis j’ouvre des boosters pour
 compléter les extensions qui me tiennent à cœur.
+
+## Concevoir d’abord pour le mobile
+
+Pour chaque parcours, commencer sur un écran étroit. Identifier ce que la
+personne veut faire, les informations nécessaires pour choisir et le moyen de
+revenir à son point de départ. Vérifier que le parcours fonctionne au toucher,
+sans dépendre du survol.
+
+Sur grand écran, conserver les mêmes actions et les mêmes repères. Utiliser
+l’espace disponible pour faciliter la comparaison ou afficher davantage de
+cartes. Par exemple, la liste compacte des extensions peut devenir une grille
+de logos. Le nom, l’ordre des extensions et la destination restent identiques.
 
 ## Ce qui donne envie de revenir
 

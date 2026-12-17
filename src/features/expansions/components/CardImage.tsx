@@ -12,7 +12,12 @@ export const CardImage = ({ card, priority }: CardImageProps): ReactElement => {
   const label = `${card.name} · ${card.number}`;
 
   if (card.image === null || failed) {
-    return <span>{label}</span>;
+    return (
+      <span className="wrap-anywhere p-1">
+        {card.name}
+        <span className="sr-only"> · {card.number}</span>
+      </span>
+    );
   }
 
   return (

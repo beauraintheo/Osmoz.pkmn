@@ -27,18 +27,20 @@ it("charge en priorité une carte visible dès l’ouverture", () => {
   expect(screen.getByRole("img")).toHaveAttribute("fetchpriority", "high");
 });
 
-it("affiche le nom et le numéro si l’illustration ne charge pas", () => {
+it("affiche le nom et réserve le numéro aux lecteurs d’écran si l’illustration ne charge pas", () => {
   render(<CardImage card={card} priority={false} />);
 
   fireEvent.error(screen.getByRole("img"));
 
   expect(screen.queryByRole("img")).toBeNull();
-  expect(screen.getByText("Bulbizarre · 001")).toBeVisible();
+  expect(screen.getByText("Bulbizarre")).toBeVisible();
+  expect(screen.getByText("· 001")).toHaveClass("sr-only");
 });
 
-it("affiche le nom et le numéro pour une carte sans illustration", () => {
+it("affiche le nom et réserve le numéro aux lecteurs d’écran pour une carte sans illustration", () => {
   render(<CardImage card={{ ...card, image: null }} priority={false} />);
 
   expect(screen.queryByRole("img")).toBeNull();
-  expect(screen.getByText("Bulbizarre · 001")).toBeVisible();
+  expect(screen.getByText("Bulbizarre")).toBeVisible();
+  expect(screen.getByText("· 001")).toHaveClass("sr-only");
 });

@@ -8,11 +8,9 @@ export const ExpansionPage = (): ReactElement => {
   const { data: expansion } = useSuspenseQuery(expansionQueryOptions(featuredExpansionId));
 
   return (
-    <main className="min-h-dvh bg-album px-4 py-8 sm:px-8 lg:py-14">
-      <div className="mx-auto max-w-7xl">
-        <h1 className="mb-6 font-extrabold text-4xl tracking-tight lg:mb-9 lg:text-5xl">
-          {expansion.name}
-        </h1>
+    <main className="min-h-dvh bg-album p-2 md:p-3 lg:p-4 xl:p-5">
+      <div className="mx-auto max-w-310">
+        <h1 className="sr-only">{expansion.name}</h1>
 
         <CardGrid cards={expansion.cards} />
       </div>

@@ -29,6 +29,6 @@ it("affiche ensemble cartes illustrées, Mew et réimpressions sans image", () =
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("30ᵉ Anniversaire");
   expect(screen.getAllByRole("listitem")).toHaveLength(3);
   expect(screen.getByRole("img")).toHaveAccessibleName("Noeunoeuf · 001");
-  expect(screen.getByText("Mew · R")).toBeVisible();
-  expect(screen.getByText("Pikachu · 001")).toBeVisible();
+  expect(screen.getByText("Mew")).toBeVisible();
+  expect(screen.getByText("Pikachu")).toBeVisible();
 });
