@@ -4,10 +4,11 @@ import type { Card } from "../schemas";
 
 interface CardImageProps {
   card: Card;
+  onPreview?: () => void;
   priority: boolean;
 }
 
-export const CardImage = ({ card, priority }: CardImageProps): ReactElement => {
+export const CardImage = ({ card, onPreview, priority }: CardImageProps): ReactElement => {
   const [failed, setFailed] = useState(false);
   const label = `${card.name} · ${card.number}`;
 
@@ -20,7 +21,7 @@ export const CardImage = ({ card, priority }: CardImageProps): ReactElement => {
     );
   }
 
-  return (
+  const image = (
     <img
       alt={label}
       className="absolute inset-0 size-full bg-card object-cover"
@@ -32,5 +33,19 @@ export const CardImage = ({ card, priority }: CardImageProps): ReactElement => {
       src={card.image}
       width={245}
     />
+  );
+
+  return onPreview ? (
+    <button
+      aria-haspopup="dialog"
+      aria-label={`Agrandir ${label}`}
+      className="absolute inset-0 cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
+      onClick={onPreview}
+      type="button"
+    >
+      {image}
+    </button>
+  ) : (
+    image
   );
 };

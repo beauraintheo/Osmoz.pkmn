@@ -44,3 +44,10 @@ it("affiche le nom et réserve le numéro aux lecteurs d’écran pour une carte
   expect(screen.getByText("Bulbizarre")).toBeVisible();
   expect(screen.getByText("· 001")).toHaveClass("sr-only");
 });
+
+it("retire le bouton d’aperçu si l’image ne charge pas", () => {
+  render(<CardImage card={card} onPreview={(): void => undefined} priority />);
+  expect(screen.getByRole("button", { name: "Agrandir Bulbizarre · 001" })).toBeVisible();
+  fireEvent.error(screen.getByRole("img"));
+  expect(screen.queryByRole("button")).toBeNull();
+});

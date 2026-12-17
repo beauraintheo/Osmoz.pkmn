@@ -58,3 +58,41 @@ test("adapte les colonnes et les gouttières à la largeur de l’écran", async
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
+
+for (const [colorScheme, width, height] of [
+  ["light", 390, 844],
+  ["dark", 1440, 900],
+] as const) {
+  test(`agrandit la carte et revient à la grille en thème ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.setViewportSize({ height, width });
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "Agrandir Noeunoeuf · 001" });
+    await trigger.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog", { name: "Aperçu de la carte" });
+    const image = dialog.getByRole("img", { name: "Noeunoeuf · 001" });
+    await expect(image).toBeVisible();
+    const bounds = await image.boundingBox();
+    expect(bounds?.width).toBeCloseTo(Math.min(width * 0.9, (height * 0.85 * 245) / 337), 0);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    await page.keyboard.press("Escape");
+    await expect(trigger).toBeFocused();
+    await trigger.click();
+    await dialog
+      .getByRole("button", { name: "Fermer l’aperçu" })
+      .click({ position: { x: width - 35, y: 35 } });
+    await expect(dialog).toBeHidden();
+    const other = page.getByRole("button").last();
+    await other.scrollIntoViewIfNeeded();
+    const scroll = await page.evaluate(() => window.scrollY);
+    await other.click();
+    await expect(dialog).toBeVisible();
+    await page.mouse.click(5, height / 2);
+    await expect(dialog).toBeHidden();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+  });
+}

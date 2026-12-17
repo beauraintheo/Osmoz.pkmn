@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import type { Card } from "../schemas";
@@ -29,4 +29,21 @@ it("ne charge en priorité que les premières cartes", () => {
   const loading = screen.getAllByRole("img").map((img) => img.getAttribute("loading"));
   expect(loading.slice(0, 6)).toEqual(Array(6).fill("eager"));
   expect(loading.slice(6)).toEqual(["lazy", "lazy"]);
+});
+
+it("affiche dans l’aperçu l’image de la carte choisie", () => {
+  render(<CardGrid cards={cards} />);
+  const dialog = screen.getByRole("dialog", { hidden: true });
+  Object.defineProperty(dialog, "showModal", {
+    value: (): void => dialog.setAttribute("open", ""),
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: "Agrandir Carte 3 · 3" }));
+
+  const preview = within(screen.getByRole("dialog", { name: "Aperçu de la carte" }));
+  expect(preview.getByRole("img", { name: "Carte 3 · 3" })).toHaveAttribute(
+    "src",
+    "/catalog/fr/images/2.webp",
+  );
+  expect(preview.getByRole("button", { name: "Fermer l’aperçu" })).toBeVisible();
 });
