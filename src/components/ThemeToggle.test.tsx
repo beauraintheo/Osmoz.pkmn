@@ -20,12 +20,15 @@ describe("ThemeToggle", () => {
 
   it("cycles from system to light to dark", async () => {
     const user = userEvent.setup();
+
     render(<ThemeToggle />);
 
     await user.click(screen.getByRole("button", { name: /thème du système/i }));
+
     expect(screen.getByRole("button", { name: /thème clair/i })).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /thème clair/i }));
+
     expect(screen.getByRole("button", { name: /thème sombre/i })).toBeInTheDocument();
     expect(document.documentElement).toHaveClass("dark");
   });

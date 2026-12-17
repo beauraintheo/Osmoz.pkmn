@@ -1,3 +1,4 @@
+export { ExpansionListPage } from "./ExpansionListPage";
 export { ExpansionPage } from "./ExpansionPage";
-export { expansionQueryOptions, featuredExpansionId } from "./queries";
+export { expansionListQueryOptions, expansionQueryOptions } from "./queries";
 export type { Expansion } from "./schemas";

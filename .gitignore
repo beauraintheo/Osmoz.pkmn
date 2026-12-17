@@ -3,6 +3,9 @@ node_modules
 
 # Build output
 dist
+/dist-front/
+/dist-catalog/
+/dist-catalog.tmp-*/
 
 # Generated files
 .tanstack

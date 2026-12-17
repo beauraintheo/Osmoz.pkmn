@@ -16,6 +16,7 @@ afterEach(() => {
 describe("fetchTcgdex", () => {
   it("requests the French API and returns the JSON body", async () => {
     const fetchMock = vi.fn().mockResolvedValue(Response.json({ id: "me05" }));
+
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(fetchTcgdex("/sets/me05")).resolves.toEqual({ id: "me05" });

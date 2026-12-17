@@ -2,14 +2,12 @@ import { z } from "zod";
 
 export const THEME_STORAGE_KEY = "theme";
 export const THEME_CHANGE_EVENT = "theme-change";
-
 const themeSchema = z.enum(["light", "dark", "system"]);
 
 export type Theme = z.infer<typeof themeSchema>;
 export type ResolvedTheme = Exclude<Theme, "system">;
 
 export const THEMES = themeSchema.options;
-
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 export const parseTheme = (value: unknown): Theme => {

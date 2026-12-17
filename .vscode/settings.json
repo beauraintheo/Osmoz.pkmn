@@ -21,7 +21,7 @@
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
     "*.ts": "${capture}.test.ts",
-    "*.tsx": "${capture}.test.tsx, ${capture}.test.ts",
+    "*.tsx": "${capture}.test.tsx, ${capture}.test.ts, ${capture}.module.css",
     "package.json": "pnpm-lock.yaml, pnpm-workspace.yaml, .npmrc, .nvmrc, lefthook.yml, biome.json, components.json, tsr.config.json, .env, .env.local",
     "tsconfig.json": "tsconfig.*.json",
     "vite.config.ts": "vitest.config.ts, playwright.config.ts",

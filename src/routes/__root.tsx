@@ -14,11 +14,12 @@ const RootLayout = (): ReactElement => (
   <>
     <HeadContent />
 
-    <header className="fixed top-0 right-0 p-4">
+    <header className="absolute top-0 right-0 z-10 p-4">
       <ThemeToggle />
     </header>
 
     <Outlet />
+
     <TanStackDevtools
       config={{ position: "bottom-right" }}
       plugins={[

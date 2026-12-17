@@ -15,6 +15,7 @@ it("charge l’illustration locale", () => {
   render(<CardImage card={card} priority={false} />);
 
   const image = screen.getByRole("img", { name: "Bulbizarre · 001" });
+
   expect(image).toHaveAttribute("src", card.image);
   expect(image).toHaveAttribute("loading", "lazy");
   expect(image).toHaveAttribute("decoding", "async");
@@ -47,7 +48,10 @@ it("affiche le nom et réserve le numéro aux lecteurs d’écran pour une carte
 
 it("retire le bouton d’aperçu si l’image ne charge pas", () => {
   render(<CardImage card={card} onPreview={(): void => undefined} priority />);
+
   expect(screen.getByRole("button", { name: "Agrandir Bulbizarre · 001" })).toBeVisible();
+
   fireEvent.error(screen.getByRole("img"));
+
   expect(screen.queryByRole("button")).toBeNull();
 });

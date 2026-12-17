@@ -1,0 +1,32 @@
+.frame {
+  width: min(90vw, calc(85dvh * 245 / 337));
+}
+
+html:has(.preview[open]) {
+  overflow: hidden;
+}
+
+.preview::backdrop {
+  background: var(--preview-backdrop);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview,
+  .preview::backdrop {
+    opacity: 0;
+    transition:
+      opacity 160ms ease,
+      display 160ms allow-discrete,
+      overlay 160ms allow-discrete;
+  }
+
+  .preview[open],
+  .preview[open]::backdrop {
+    opacity: 1;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

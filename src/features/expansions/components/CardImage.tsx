@@ -1,14 +1,25 @@
-import { type ReactElement, useState } from "react";
+import { type ComponentProps, type ReactElement, useState } from "react";
 
 import type { Card } from "../schemas";
 
 interface CardImageProps {
+  buttonProps?: Pick<
+    ComponentProps<"button">,
+    "aria-describedby" | "onFocus" | "onKeyDown" | "tabIndex"
+  >;
   card: Card;
+  onFailure?: () => void;
   onPreview?: () => void;
   priority: boolean;
 }
 
-export const CardImage = ({ card, onPreview, priority }: CardImageProps): ReactElement => {
+export const CardImage = ({
+  buttonProps,
+  card,
+  onFailure,
+  onPreview,
+  priority,
+}: CardImageProps): ReactElement => {
   const [failed, setFailed] = useState(false);
   const label = `${card.name} · ${card.number}`;
 
@@ -29,7 +40,10 @@ export const CardImage = ({ card, onPreview, priority }: CardImageProps): ReactE
       fetchPriority={priority ? "high" : "auto"}
       height={337}
       loading={priority ? "eager" : "lazy"}
-      onError={(): void => setFailed(true)}
+      onError={(): void => {
+        setFailed(true);
+        onFailure?.();
+      }}
       src={card.image}
       width={245}
     />
@@ -37,9 +51,10 @@ export const CardImage = ({ card, onPreview, priority }: CardImageProps): ReactE
 
   return onPreview ? (
     <button
+      {...buttonProps}
       aria-haspopup="dialog"
       aria-label={`Agrandir ${label}`}
-      className="absolute inset-0 cursor-zoom-in rounded-card focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
+      className="absolute inset-0 scroll-my-4 cursor-pointer rounded-card md:scroll-my-6"
       onClick={onPreview}
       type="button"
     >

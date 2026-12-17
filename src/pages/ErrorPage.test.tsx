@@ -20,6 +20,7 @@ const renderFailingRoute = (load: () => string): void => {
       loader: load,
     }),
   });
+
   render(<RouterProvider router={router} />);
 };
 
@@ -47,6 +48,7 @@ describe("ErrorPage", () => {
         throw new Error("Boom");
       })
       .mockReturnValue("ok");
+
     renderFailingRoute(load);
 
     await userEvent.setup().click(await screen.findByRole("button", { name: "Réessayer" }));

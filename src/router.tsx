@@ -23,7 +23,24 @@ export const router = createRouter({
 });
 
 declare module "@tanstack/react-router" {
+  interface HistoryState {
+    fromExpansionList?: boolean;
+  }
+
   interface Register {
     router: typeof router;
   }
 }
+
+router.subscribe("onRendered", ({ fromLocation, toLocation }) => {
+  if (!fromLocation || fromLocation.pathname === toLocation.pathname || toLocation.hash) {
+    return;
+  }
+
+  const main = document.querySelector("main");
+  const previousLink = Array.from(main?.querySelectorAll("a") ?? []).find(
+    (link) => link.pathname === fromLocation.pathname,
+  );
+
+  previousLink?.focus({ preventScroll: true });
+});

@@ -185,6 +185,34 @@
       }
     },
     {
+      "includes": ["**/src/features/*/components/*/*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/*/**"],
+                    "message": "Import a feature only through its index.ts: @/features/<name>."
+                  },
+                  {
+                    "group": ["../../../**"],
+                    "message": "Do not reach another feature with a relative path: use @/features/<name>."
+                  },
+                  {
+                    "group": ["@/pages/**"],
+                    "message": "A feature must not depend on an app page."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/src/routes/**"],
       "linter": {
         "rules": {

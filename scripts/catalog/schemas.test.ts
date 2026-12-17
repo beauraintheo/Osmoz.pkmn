@@ -42,6 +42,7 @@ describe("tcgdexCardSchema", () => {
 it("refuse les configurations ambiguës avant tout import", () => {
   const source = { count: 207, id: "sv03.5" };
   const definition = { id: "sv03.5", name: "151", sources: [source] };
+
   expect(() => registrySchema.parse([definition, definition])).toThrow("Extension en double");
   expect(() => registrySchema.parse([{ ...definition, sources: [source, source] }])).toThrow(
     "Source en double",

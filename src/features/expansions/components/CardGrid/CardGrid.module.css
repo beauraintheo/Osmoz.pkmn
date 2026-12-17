@@ -1,0 +1,24 @@
+@media (prefers-reduced-motion: no-preference) {
+  .grid > li {
+    transition: scale 150ms ease-out;
+  }
+}
+
+.grid > li > button:focus {
+  outline: none;
+}
+
+.grid[data-input="keyboard"] > li:focus-within {
+  outline: 2px solid var(--foreground);
+  outline-offset: 1px;
+}
+
+.grid[data-input="keyboard"] > li:focus-within,
+.grid[data-input="mouse"] > li:has(> button:hover) {
+  z-index: 10;
+  box-shadow: var(--shadow-card);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scale: 1.04;
+  }
+}

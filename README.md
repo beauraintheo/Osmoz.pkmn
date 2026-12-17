@@ -31,10 +31,11 @@ corriger un visuel, lire le rapport et préparer un déploiement.
 
 | Commande             | Usage                                                         |
 | -------------------- | ------------------------------------------------------------- |
+| `pnpm build:release` | Préparer le front et le catalogue séparément sans publication |
 | `pnpm catalog:sync`  | Mettre à jour toutes les extensions configurées               |
 | `pnpm dev`           | Démarrer Vite                                                 |
 | `pnpm check`         | Vérifier le format, le lint et la présence des tests          |
-| `pnpm check:fix`     | Appliquer les corrections sûres de Biome                      |
+| `pnpm check:fix`     | Appliquer les corrections Biome et les espacements            |
 | `pnpm typecheck`     | Générer les routes et vérifier les types                      |
 | `pnpm test`          | Exécuter les tests unitaires                                  |
 | `pnpm test:coverage` | Mesurer la couverture                                         |
@@ -49,7 +50,14 @@ avant commit lors de `pnpm install`.
 ### Mise en forme
 
 Biome ajoute les accolades aux conditions et aux boucles, et signale les
-ternaires imbriqués. `pnpm check` vérifie sans écrire. `pnpm check:fix` applique
+ternaires imbriqués. En TypeScript, [spacing.ts](scripts/spacing.ts) ajoute
+une ligne vide autour des `if`, avant un `return` et entre les déclarations et
+les expressions. Les déclarations avec `await` forment un groupe séparé.
+Une ligne vide sépare les groupes de types et interfaces des variables,
+même quand les déclarations sont exportées. En JSX, une ligne vide sépare les éléments frères déjà placés
+sur des lignes distinctes.
+
+`pnpm check` vérifie sans écrire. `pnpm check:fix` applique
 les corrections automatiques, comme le pré-commit sur les fichiers indexés.
 
 ## Architecture

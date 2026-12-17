@@ -11,7 +11,7 @@ ChatGPT…). Voir le [guide de documentation](docs/README.md).
 | `pnpm build`         | Build de production dans `dist/`                            |
 | `pnpm typecheck`     | Régénère l'arbre des routes puis lance `tsc`                |
 | `pnpm check`         | Biome (lint, format, imports) + présence des tests associés |
-| `pnpm check:fix`     | Applique les corrections Biome                              |
+| `pnpm check:fix`     | Applique les corrections Biome et les espacements           |
 | `pnpm test`          | Vitest, une passe                                           |
 | `pnpm test:watch`    | Vitest en mode watch                                        |
 | `pnpm test:coverage` | Vitest avec couverture (seuil 80 %)                         |
@@ -26,7 +26,7 @@ proposer une évolution argumentée de la règle.
 
 ```
 src/
-├── routes/                 # Routes fines : loader + component. Rien d'autre.
+├── routes/                 # Routes fines par dossiers : head, loader, component.
 ├── features/<feature>/
 │   ├── components/         # Briques de la feature, données reçues en props
 │   ├── XPage.tsx           # Page : point d'entrée pour la route, lit ses données
@@ -54,7 +54,7 @@ public/                     # Fichiers servis tels quels (robots.txt…)
 - `index.ts` de feature : réexports nommés uniquement. Pas d'`export *`.
 - **Aucun autre barrel** : pas d'`index.ts` dans `components/`, `components/ui/`, `lib/`…
   On importe le fichier directement.
-- Une route ne déclare que `loader` et `component`. Pas de JSX, pas de hook, pas de calcul.
+- Une route hors racine ne déclare que `head`, `loader` et `component`. Pas de JSX, pas de hook, pas de calcul.
 - **Page ou brique ?** Un composant qui rend un `<main>` est une page : il s'appelle `XPage`.
   Tout le reste est une brique, dans un dossier `components/`.
 - Une page de feature = `XPage.tsx` **à la racine** de la feature qui la porte. Elle lit ses
@@ -134,7 +134,10 @@ Biome).
   `WelcomeCard.tsx`, `WelcomePage.tsx`, `NotFoundPage.tsx`.
 - Fichiers de structure : `index.ts`, `queries.ts`, `schemas.ts`.
 - Autres modules : camelCase — `queryClient.ts`.
-- Routes : convention TanStack Router — `__root.tsx`, `index.tsx`, `posts.$id.tsx`.
+- Routes TanStack Router par dossiers, un dossier par segment d’URL. Garder
+  `__root.tsx` et `index.tsx` à la racine. Utiliser `index.tsx` pour l’écran
+  du dossier, par exemple `extensions/$expansionId/index.tsx`, et `route.tsx`
+  uniquement pour un parent partagé. Éviter les noms à segments séparés par des points.
 - Tests : même nom + `.test` — `queries.test.ts`, `WelcomeCard.test.tsx`.
 
 ### TypeScript
@@ -153,8 +156,25 @@ Biome).
 - Pas de `useEffect` pour dériver un état : calculer pendant le rendu.
 - Le moins de commentaires possible (voir « Commentaires » plus bas).
 
-### Format (appliqué par Biome)
+### Styles des composants
 
+- Utiliser Tailwind par défaut pour la mise en page, les espacements et la typographie.
+- Réserver `src/styles.css` au thème, aux variables sémantiques, à la configuration
+  Tailwind et aux styles de base. Les sélecteurs propres à une feature restent locaux.
+- Pour les interactions complexes, les pseudo-éléments ou les animations spécifiques,
+  utiliser un CSS Module voisin du composant, par exemple `CardGrid.module.css`.
+- Regrouper un composant, son test et son module CSS ou ses fichiers auxiliaires dans
+  un dossier à son nom. Un composant accompagné uniquement de son test peut rester à plat.
+  Importer le composant directement, sans ajouter de fichier `index.ts`.
+
+### Format
+
+- En TypeScript, laisser une ligne vide autour des `if`, avant un `return` et entre les
+  déclarations et les expressions. Séparer les déclarations avec `await` des autres.
+  Séparer les groupes de types et interfaces des variables, indépendamment des exports.
+  `scripts/spacing.ts` complète Biome pour ces règles.
+
+- En JSX, séparer les éléments frères multilignes par une ligne vide, sans espacer un parent de son enfant.
 - 2 espaces, 100 caractères max, guillemets doubles, points-virgules, virgules finales, LF.
 - Imports triés et groupés, une ligne vide entre groupes : builtins Node, paquets, alias `@/`,
   relatifs, CSS.

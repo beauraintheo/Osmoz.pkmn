@@ -37,6 +37,7 @@ Exemple de configuration pour une extension déjà enregistrée :
 
 ```json
 {
+  "code": "MEW",
   "id": "sv03.5",
   "name": "151",
   "sources": [{ "count": 207, "id": "sv03.5" }]
@@ -45,6 +46,7 @@ Exemple de configuration pour une extension déjà enregistrée :
 
 | Champ             | Règle                                                                                                      |
 | ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| `code`            | Abréviation imprimée sur les cartes. Omettre ce champ pour utiliser un symbole.                            |
 | `id`              | Identifiant stable de l’extension Osmoz, unique même si la casse change. Il détermine le nom des fichiers. |
 | `name`            | Nom français affiché dans l’application.                                                                   |
 | `sources`         | Une ou plusieurs listes de cartes TCGdex, dans l’ordre de présentation.                                    |
@@ -59,9 +61,17 @@ L’import accepte des cartes supplémentaires si le total annoncé par TCGdex
 correspond à la liste reçue. Un total incohérent, un effectif inférieur au minimum
 ou la disparition d’une carte connue empêche le remplacement du JSON de l’extension.
 
-**L’import et la navigation sont indépendants.** Ajouter une extension prépare
-ses données. L’accueil continue d’afficher l’extension définie par
-`featuredExpansionId` dans [queries.ts](../src/features/expansions/queries.ts).
+## Afficher le logo et le repère d’une extension
+
+L’accueil suit l’ordre du registre. Pour chaque visuel, l’import retient
+la première source TCGdex qui indique une URL. Le logo occupe le centre de la
+tuile. Quand il manque, le nom prend sa place et le terminal indique le chemin
+de correction. Le code du registre apparaît en haut à gauche. Omettre `code`
+pour afficher le symbole de l’extension. Sans code ni symbole, le coin reste vide.
+
+Les URL de l’instantané brut ne suffisent pas à afficher les images. Pour récupérer
+le logo de 151, lancer `pnpm catalog:sync sv03.5`. Quand aucune source ne donne
+d’URL, déposer une correction locale. Les compteurs du bilan concernent les cartes.
 
 ## Lire le bilan
 
@@ -88,12 +98,23 @@ l’import. Vérifier l’accès ou attendre avant de relancer.
 
 ## Corriger une illustration
 
-Déposer **un seul fichier** de bonne qualité dans `catalog.local/overrides/`.
-Utiliser l’identifiant complet de la carte, extension comprise. Par exemple,
-pour la carte `30th-R`, déposer `30th-R.webp`, puis exécuter :
+Le script crée un dossier par extension dans `catalog.local/overrides/`.
+Les fichiers déposés directement à la racine de ce répertoire sont ignorés.
+Pour une carte, conserver son identifiant complet, même pour une sous-extension.
+
+| Visuel                            | Exemple de chemin relatif à `catalog.local/overrides/` |
+| --------------------------------- | ------------------------------------------------------ |
+| Logo du 30ᵉ Anniversaire          | `30th/logo.png`                                        |
+| Carte Mew                         | `30th/cards/30th-R.webp`                               |
+| Carte de la Collection Classique  | `30th/cards/30th-c-001.jpg`                            |
+| Symbole d’une extension sans code | `<id>/symbol.webp`                                     |
+
+Déposer un seul fichier par visuel. Après modification, utiliser l’instantané
+existant pour appliquer les corrections et reconstruire le livrable du catalogue.
 
 ```bash
 pnpm catalog:sync 30th --offline
+pnpm build:catalog
 ```
 
 Recharger la page. Pour modifier la correction, remplacer le fichier et relancer
@@ -101,7 +122,7 @@ la même commande. Pour l’annuler, le retirer et relancer la commande. L’ima
 d’origine réapparaît si son fichier est encore en cache. Sinon, une synchronisation
 en ligne pourra la récupérer.
 
-L’ordre de priorité est le suivant :
+Le script applique les sources dans cet ordre.
 
 1. **Correction locale** — Le script recherche les suffixes `.webp`, `.jpg`,
    `.jpeg`, puis `.png`. Il conserve le premier fichier trouvé.
@@ -115,7 +136,7 @@ Une correction change le chemin dans le JSON destiné au navigateur. Elle ne mod
 ni l’instantané du fournisseur ni les pixels du fichier d’origine. Le script ne
 génère pas de miniatures.
 
-## Stockage et déploiement
+## Stockage local
 
 | Chemin                            | Usage                                                                        |
 | --------------------------------- | ---------------------------------------------------------------------------- |
@@ -134,3 +155,26 @@ Ni `pnpm dev` ni `pnpm build` ne lancent d’import. Avant de déployer, vérifi
 que les fichiers nécessaires figurent dans `dist/catalog/`. Vite copie tout
 le contenu de `public/`, y compris les anciennes illustrations sans référence.
 Contrôler les fichiers à diffuser et leurs conditions de réutilisation.
+
+## Préparer deux livrables indépendants
+
+Sur une machine neuve, restaurer le catalogue ou lancer `pnpm catalog:sync`
+après installation des dépendances. Sauvegarder les corrections locales à part.
+Le front peut être construit sans catalogue ni accès à TCGdex.
+
+| Commande             | Sortie                  | Destination sur un domaine commun         |
+| -------------------- | ----------------------- | ----------------------------------------- |
+| `pnpm build:front`   | `dist-front/`           | Racine du site, en préservant `/catalog/` |
+| `pnpm build:catalog` | `dist-catalog/catalog/` | `/catalog/`                               |
+| `pnpm build:release` | Les deux dossiers       | Préparation locale sans publication       |
+
+Le catalogue contient l’index `/catalog/fr/expansions.json`, les fiches et les
+images référencées. L’export vérifie la présence de chaque extension du registre
+et l’empreinte des fichiers. Les cartes sans illustration restent autorisées.
+Le mode Vite `front` charge les valeurs communes de `.env` et celles de `.env.front`.
+
+Configurer l’hébergement pour servir les fichiers statiques en priorité.
+Les URL applicatives comme `/extensions/30th` doivent renvoyer `index.html`.
+Un fichier inexistant sous `/catalog/` doit répondre 404. Pour une mise à jour,
+publier les images avant les fiches, puis l’index en dernier. Les images nommées
+par empreinte peuvent rester en cache. Revalider les JSON et `index.html` à chaque visite.

@@ -33,3 +33,17 @@ export const shouldRetryTcgdex = (failureCount: number, error: Error): boolean =
 
   return transient && failureCount < maxRetries;
 };
+
+export const loadSource = async (id: string): Promise<unknown> => {
+  const load = (): Promise<unknown> => fetchTcgdex(`/sets/${id}`, AbortSignal.timeout(30000));
+
+  try {
+    return await load();
+  } catch (error) {
+    if (error instanceof Error && shouldRetryTcgdex(0, error)) {
+      return load();
+    }
+
+    throw error;
+  }
+};

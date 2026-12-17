@@ -75,11 +75,13 @@ describe("theme", () => {
       matches: false,
       removeEventListener: vi.fn(),
     };
+
     vi.stubGlobal(
       "matchMedia",
       vi.fn(() => media),
     );
     localStorage.setItem(THEME_STORAGE_KEY, "system");
+
     const onChange = vi.fn();
     const unsubscribe = subscribeTheme(onChange);
 

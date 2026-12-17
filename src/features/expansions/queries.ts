@@ -4,12 +4,32 @@ import {
   type UnusedSkipTokenOptions,
 } from "@tanstack/react-query";
 
-import { type Expansion, parseExpansion } from "./schemas";
+import {
+  type Expansion,
+  type ExpansionListItem,
+  expansionListSchema,
+  parseExpansion,
+} from "./schemas";
 
-export const featuredExpansionId = "30th";
+export const expansionListQueryOptions = queryOptions({
+  queryFn: async ({ signal }): Promise<ExpansionListItem[]> => {
+    const response = await fetch("/catalog/fr/expansions.json", { signal });
+
+    if (!response.ok) {
+      throw new Error("Liste des extensions indisponible.");
+    }
+
+    return expansionListSchema.parse(await response.json());
+  },
+  queryKey: ["catalog", "fr", "expansions"] as const,
+  retry: false,
+  staleTime: "static",
+});
+
 type Key = readonly ["catalog", "fr", "expansions", string];
 type Options = UnusedSkipTokenOptions<Expansion, Error, Expansion, Key> &
   QueryKeyWithDataTag<Key, Expansion, Error>;
+
 export const expansionQueryOptions = (expansionId: string): Options =>
   queryOptions({
     queryFn: async ({ signal }): Promise<Expansion> => {
