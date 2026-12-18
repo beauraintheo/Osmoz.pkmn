@@ -13,6 +13,16 @@ feuille de route et la règle décidée dans la fiche concernée.
 - [Administration après connexion](poc/catalogue.md) — Choisir les blocs et extensions à importer, contrôler les données puis gérer leur disponibilité.
 - [Ozzy et la Ball](poc/identite.md) — Comparer ces pistes au symbole des deux cartes avant toute réintégration.
 
+## Navigation à tester avec les comptes
+
+- **Visiteur** — Réserver l’en-tête à la marque, à la connexion et à la création de compte.
+  Les aperçus du jeu restent dans la présentation publique.
+- **Joueur** — Tester Accueil, Jeux, Boosters et Collection. Ouvrir le profil,
+  les succès, les réglages et la déconnexion depuis l’avatar en haut à droite.
+  Comparer le thème en accès direct et dans les réglages.
+- **Pied de page** — Regrouper aide, crédits, mentions légales et confidentialité
+  quand ces pages existent.
+
 ## Catalogue des extensions
 
 - **Recherche et filtres** — Chercher par nom ou code sans tenir compte des

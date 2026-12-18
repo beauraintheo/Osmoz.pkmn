@@ -14,7 +14,7 @@ export const ExpansionPage = (): ReactElement => {
 
   return (
     <main className="min-w-0 bg-album p-2 md:p-3 lg:p-4 xl:p-5">
-      <div className="mx-auto max-w-310">
+      <div className="mx-auto max-w-content">
         <div className="mb-3 flex min-h-12 items-center gap-3">
           <Link
             aria-label="Retour aux extensions"

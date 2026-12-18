@@ -33,6 +33,8 @@ it("restaure le focus sur 151 au retour à la liste", async () => {
 
   const link = await screen.findByRole("link", { name: "151" });
 
+  expect(screen.getByRole("contentinfo")).toHaveTextContent("Une création de Théo");
+
   link.focus();
 
   await user.keyboard("{Enter}");

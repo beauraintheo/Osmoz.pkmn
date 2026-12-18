@@ -118,8 +118,11 @@ for (const [colorScheme, width, height] of [
 
     await page.getByRole("link", { name: "151" }).click();
 
-    const brand = page.getByRole("banner").getByRole("img");
+    const banner = page.getByRole("banner");
+    const brand = banner.getByRole("img");
 
+    await expect(banner.getByRole("button")).toHaveAccessibleName(/changer de thème/i);
+    await expect(banner.getByRole("link")).toHaveAttribute("href", "/");
     await expect(brand).toBeVisible();
     await expect(brand).toHaveJSProperty("naturalWidth", 576);
 
@@ -159,11 +162,13 @@ for (const [colorScheme, width, height] of [
 
     await expect(dialog).toBeHidden();
 
-    const other = page.getByRole("button").last();
+    const other = page.getByRole("main").getByRole("button").last();
 
     await other.scrollIntoViewIfNeeded();
 
     const scroll = await page.evaluate(() => window.scrollY);
+
+    await expect(other).toBeInViewport({ ratio: 1 });
 
     await other.click();
 
@@ -173,6 +178,10 @@ for (const [colorScheme, width, height] of [
 
     await expect(dialog).toBeHidden();
     expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+
+    await expect(page.getByRole("contentinfo")).toContainText("Une création de Théo");
+
+    await checkAccessibility(page);
   });
 }
 
@@ -199,9 +208,12 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
 
   await page.keyboard.press("Tab");
 
-  await expect(page.getByRole("banner").getByRole("link")).toBeFocused();
+  await expect(page.getByRole("banner").getByRole("link", { name: /^Accueil · / })).toBeFocused();
 
   await page.keyboard.press("Tab");
+
+  await expect(page.getByRole("button", { name: /changer de thème/i })).toBeFocused();
+
   await page.keyboard.press("Tab");
 
   await expect(link).toBeFocused();

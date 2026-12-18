@@ -23,6 +23,7 @@ export const ThemeToggle = (): ReactElement => {
   return (
     <Button
       aria-label={`${LABELS[theme]}, changer de thème`}
+      className="size-touch cursor-pointer rounded-full border bg-muted focus-visible:ring-ring"
       onClick={(): void => setTheme(nextTheme(theme))}
       size="icon"
       title={LABELS[theme]}

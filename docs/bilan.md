@@ -2,11 +2,20 @@
 
 [Documentation](README.md) · [Décisions d’architecture](adr/README.md) · [Feuille de route](roadmap.md)
 
-## État au 17 décembre 2026
+## État au 18 décembre 2026
 
 L’accueil propose uniquement **151** (`sv03.5`, code MEW). L’export français a vérifié
 207 cartes illustrées et un logo. La grille s’ouvre depuis la liste et permet de revenir
 à celle-ci. Les imports passent par les [commandes locales](catalogue.md).
+
+Sur mobile et ordinateur, l’en-tête contient uniquement le logo qui ramène
+à la liste des extensions et le sélecteur de thème.
+Le pied de page associe OsmozTCG à la signature « Une création de Théo ».
+
+Les [tokens](../src/styles.css) définissent le fond de l’album, les surfaces,
+le texte, les accents et le focus dans les deux thèmes. La largeur de contenu
+est de 1 240 px maximum, les commandes de navigation mesurent au moins 44 px
+de haut.
 
 Le [gestionnaire local](poc/catalogue.md) est retiré. Le site conserve le symbole
 des deux cartes. [Ozzy et la Ball](poc/identite.md) restent des essais graphiques.
