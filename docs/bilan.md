@@ -17,6 +17,12 @@ le texte, les accents et le focus dans les deux thèmes. La largeur de contenu
 est de 1 240 px maximum, les commandes de navigation mesurent au moins 44 px
 de haut.
 
+L’aperçu réagit au pointeur et au glissement du doigt avec les effets de
+[pokemon-cards-css](https://github.com/simeydotme/pokemon-cards-css), choisis
+selon la rareté et la version de la carte ([ADR 0005](adr/0005-effets-holographiques.md)).
+Les cartes qui existent en plusieurs versions proposent Normale, Holo ou Reverse.
+La réduction des animations désactive l’inclinaison et les reflets.
+
 Le [gestionnaire local](poc/catalogue.md) est retiré. Le site conserve le symbole
 des deux cartes. [Ozzy et la Ball](poc/identite.md) restent des essais graphiques.
 

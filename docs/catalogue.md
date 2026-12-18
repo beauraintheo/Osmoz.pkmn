@@ -56,6 +56,24 @@ pour chaque extension sélectionnée.
 Les extensions sont traitées dans l’ordre du registre. En cas d’erreur bloquante,
 les extensions déjà traitées restent à jour et les suivantes attendent la relance.
 
+## Associer les fiches détaillées
+
+`pnpm catalog:sync sv03.5 --details` lit les [fiches détaillées TCGdex](https://tcgdex.dev/reference/card)
+par lots de quatre. Prévoir une requête supplémentaire par carte, soit 207 pour 151.
+L’import vérifie l’identifiant complet de chaque réponse. Deux illustrations du même
+Pokémon peuvent porter des raretés différentes.
+
+Chaque carte reçoit sa rareté, sa catégorie, son stade, son type de dresseur et ses
+versions (`normal`, `holo`, `reverse`). L’aperçu en déduit l’effet holographique
+([ADR 0005](adr/0005-effets-holographiques.md)) et propose de changer de version
+quand il en existe plusieurs.
+
+Le fichier local `catalog.local/sv03.5.details.json` conserve ces valeurs. Les
+synchronisations suivantes le réutilisent, même hors ligne. Un champ absent d’une
+fiche conserve la valeur connue. Sur une installation neuve, lancer la commande
+avec `--details` avant l’export pour inclure ces valeurs dans le catalogue publié.
+Sans fiche détaillée, l’aperçu n’affiche que l’effet déduit de la rareté.
+
 ## Configurer une extension manuellement
 
 1. Ajouter une entrée dans le [registre français](../packages/catalog/registry.json).

@@ -1,12 +1,22 @@
-import type { CatalogCard } from "@osmoztcg/catalog/schemas";
+import type { CatalogCard, Variant } from "@osmoztcg/catalog/schemas";
 import { X } from "lucide-react";
-import type { KeyboardEventHandler, ReactElement, Ref } from "react";
+import {
+  type KeyboardEventHandler,
+  lazy,
+  type ReactElement,
+  type Ref,
+  Suspense,
+  useState,
+} from "react";
 
 import { cn } from "@/lib/utils";
 
+import { defaultVariant } from "../../holoEffect";
 import { CardImage } from "../CardImage";
 
 import styles from "./CardPreview.module.css";
+
+const HoloCard = lazy(async () => ({ default: (await import("../HoloCard/HoloCard")).HoloCard }));
 
 interface CardPreviewProps {
   card: CatalogCard | undefined;
@@ -42,15 +52,51 @@ export const CardPreview = ({ card, onClose, onNavigate, ref }: CardPreviewProps
       {card && `${card.name} · ${card.number}. Flèches gauche et droite pour changer de carte.`}
     </p>
 
-    {card && (
-      <div
-        className={cn(
-          styles.frame,
-          "relative grid aspect-card place-items-center overflow-hidden rounded-card bg-card shadow-card",
-        )}
-      >
-        <CardImage key={card.id} card={card} priority />
-      </div>
-    )}
+    {card && <PreviewSurface key={card.id} card={card} onNavigate={onNavigate} />}
   </dialog>
 );
+
+const variantLabels: Readonly<Record<Variant, string>> = {
+  holo: "Holo",
+  normal: "Normale",
+  reverse: "Reverse",
+};
+
+interface PreviewSurfaceProps {
+  card: CatalogCard;
+  onNavigate: KeyboardEventHandler<HTMLButtonElement>;
+}
+
+const PreviewSurface = ({ card, onNavigate }: PreviewSurfaceProps): ReactElement => {
+  const variants = card.variants ?? [];
+  const [variant, setVariant] = useState(defaultVariant(variants));
+
+  return (
+    <div className="relative grid justify-items-center gap-4">
+      <div className={cn(styles.frame, "relative aspect-card")}>
+        <Suspense fallback={<CardImage card={card} priority />}>
+          <HoloCard card={card} variant={variant} />
+        </Suspense>
+      </div>
+
+      {variants.length > 1 && (
+        <fieldset className="flex gap-1 rounded-full bg-card p-1 shadow-card">
+          <legend className="sr-only">Version de la carte</legend>
+
+          {variants.map((option) => (
+            <button
+              key={option}
+              aria-pressed={option === variant}
+              className="h-11 cursor-pointer rounded-full px-4 font-medium text-sm aria-pressed:bg-foreground aria-pressed:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+              onClick={(): void => setVariant(option)}
+              onKeyDown={onNavigate}
+              type="button"
+            >
+              {variantLabels[option]}
+            </button>
+          ))}
+        </fieldset>
+      )}
+    </div>
+  );
+};

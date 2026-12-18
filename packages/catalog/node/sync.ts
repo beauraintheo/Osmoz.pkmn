@@ -2,18 +2,26 @@ import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 
-import { catalogDir } from "../src/schemas.ts";
+import { z } from "zod";
+
+import {
+  type CardDetails,
+  cardDetailsSchema,
+  catalogDir,
+  identifierSchema,
+} from "../src/schemas.ts";
 import { resolveCards, resolveImage } from "./images.ts";
 import { sourceOf } from "./registry.ts";
 import { buildReport, type Summary } from "./report.ts";
 import {
   type ExpansionDefinition,
   parseStoredExpansion,
+  parseTcgdexCardDetail,
   parseTcgdexSet,
   type StoredExpansion,
 } from "./schemas.ts";
-import { catalogRoot, manifestPath, readJson, saveJson, workDir } from "./storage.ts";
-import { loadSource } from "./tcgdexClient.ts";
+import { catalogRoot, inBatches, manifestPath, readJson, saveJson, workDir } from "./storage.ts";
+import { fetchTcgdex, loadSource } from "./tcgdexClient.ts";
 
 export interface SyncResult {
   expansion: StoredExpansion;
@@ -24,7 +32,7 @@ export const syncCatalog = async (
   root: string,
   definition: ExpansionDefinition,
   offline = false,
-  downloaded?: unknown[],
+  { details = false, downloaded }: { details?: boolean; downloaded?: unknown[] } = {},
 ): Promise<SyncResult> => {
   const { id, name, sources } = definition;
   const work = join(root, workDir);
@@ -68,6 +76,29 @@ export const syncCatalog = async (
   if (previous?.cards.some((card) => !ids.has(card.id))) {
     throw new Error("Des cartes disparaîtraient du catalogue");
   }
+
+  const detailsPath = join(work, `${id}.details.json`);
+  const cachedDetails = existsSync(detailsPath)
+    ? z.record(identifierSchema, cardDetailsSchema).parse(await readJson(detailsPath))
+    : {};
+  const detailsById: Record<string, CardDetails | undefined> =
+    details && !offline
+      ? Object.fromEntries(
+          await inBatches(cards, 4, async ({ id: cardId }) => {
+            const detail = parseTcgdexCardDetail(
+              await fetchTcgdex(`/cards/${cardId}`, AbortSignal.timeout(15000)),
+              cardId,
+            );
+
+            const known = Object.entries(detail).filter(([, value]) => value !== undefined);
+
+            return [
+              cardId,
+              cardDetailsSchema.parse({ ...cachedDetails[cardId], ...Object.fromEntries(known) }),
+            ] as const;
+          }),
+        )
+      : cachedDetails;
 
   const cache = new Map(
     previous?.cards.map((card) => [
@@ -117,6 +148,7 @@ export const syncCatalog = async (
           : {}),
         name: card.name,
         number: card.localId,
+        ...detailsById[card.id],
       })),
       id,
       logo: logo.image,
@@ -139,6 +171,10 @@ export const syncCatalog = async (
 
   if (!offline) {
     await saveJson(rawPath, snapshot);
+  }
+
+  if (details && !offline) {
+    await saveJson(detailsPath, detailsById);
   }
 
   await saveJson(manifest, expansion);

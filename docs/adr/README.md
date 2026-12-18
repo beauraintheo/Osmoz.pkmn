@@ -14,6 +14,7 @@ et les [priorités produit](../roadmap.md) évoluent séparément.
 | [0002](0002-evolution-des-features.md) | Séparer les domaines métier du front             | Le catalogue reste indépendant des possessions du joueur. |
 | [0003](0003-catalogue-local.md)        | Séparer l’import du catalogue de sa consultation | Les écrans consomment des fichiers locaux validés.        |
 | [0004](0004-livrables-independants.md) | Servir le catalogue hors du build du front       | Le front et le catalogue se publient séparément.          |
+| [0005](0005-effets-holographiques.md)  | Reprendre les effets de pokemon-cards-css        | Le front passe sous GPL-3.0.                              |
 
 ## Quand ouvrir une ADR ?
 

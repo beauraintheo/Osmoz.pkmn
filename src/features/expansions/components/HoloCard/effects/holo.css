@@ -1,0 +1,45 @@
+/*
+  Effets holographiques de pokemon-cards-css, © 2022 Simon Goellner (@simeydotme),
+  GPL-3.0 (voir LICENSE). Fichiers copiés depuis public/css du commit acb1197,
+  chemins d'images rendus relatifs ; valeurs par défaut reprises de Card.svelte.
+*/
+@import "./base.css";
+@import "./cards.css";
+@import "./basic.css";
+@import "./reverse-holo.css";
+@import "./regular-holo.css";
+@import "./cosmos-holo.css";
+@import "./amazing-rare.css";
+@import "./radiant-holo.css";
+@import "./v-regular.css";
+@import "./v-full-art.css";
+@import "./v-max.css";
+@import "./v-star.css";
+@import "./trainer-full-art.css";
+@import "./rainbow-holo.css";
+@import "./rainbow-alt.css";
+@import "./secret-rare.css";
+@import "./trainer-gallery-holo.css";
+@import "./trainer-gallery-v-regular.css";
+@import "./trainer-gallery-v-max.css";
+@import "./trainer-gallery-secret-rare.css";
+@import "./shiny-rare.css";
+@import "./shiny-v.css";
+@import "./shiny-vmax.css";
+@import "./swsh-pikachu.css";
+
+:root {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --card-scale: 1;
+  --card-opacity: 0;
+  --translate-x: 0px;
+  --translate-y: 0px;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --background-x: var(--pointer-x);
+  --background-y: var(--pointer-y);
+  --pointer-from-center: 0;
+  --pointer-from-top: var(--pointer-from-center);
+  --pointer-from-left: var(--pointer-from-center);
+}

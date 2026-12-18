@@ -11,6 +11,7 @@ export const runSync = async (root: string, args: string[]): Promise<SyncResult[
     allowPositionals: true,
     args,
     options: {
+      details: { type: "boolean" },
       "if-missing": { type: "boolean" },
       offline: { type: "boolean" },
     },
@@ -20,12 +21,18 @@ export const runSync = async (root: string, args: string[]): Promise<SyncResult[
     throw new Error("Indiquez une seule extension par commande.");
   }
 
+  if (values.details && (values.offline || values["if-missing"])) {
+    throw new Error("--details exige une synchronisation en ligne complète.");
+  }
+
   const [id] = positionals;
   const targets = (id === undefined ? loadRegistry() : [getDefinition(id)]).filter(
     (definition) => !values["if-missing"] || !existsSync(manifestPath(root, definition.id)),
   );
 
-  return inBatches(targets, 1, (definition) => syncCatalog(root, definition, values.offline));
+  return inBatches(targets, 1, (definition) =>
+    syncCatalog(root, definition, values.offline, { details: values.details }),
+  );
 };
 
 const row = (name: string, summary: Summary): Record<string, string | number> => ({

@@ -15,7 +15,18 @@ export const imagePathSchema = z
   .nullable();
 const artworkPath = imagePathSchema.unwrap().optional();
 
+export const variantSchema = z.enum(["normal", "holo", "reverse"]);
+
+export const cardDetailsSchema = z.object({
+  category: text.optional(),
+  rarity: text.optional(),
+  stage: text.optional(),
+  trainerType: text.optional(),
+  variants: z.array(variantSchema).optional(),
+});
+
 export const cardSchema = z.object({
+  ...cardDetailsSchema.shape,
   id: identifierSchema,
   image: imagePathSchema,
   name: text,
@@ -46,6 +57,8 @@ const expansionListSchema = z.array(expansionListItemSchema);
 
 export type CatalogExpansion = z.infer<typeof expansionSchema>;
 export type CatalogCard = z.infer<typeof cardSchema>;
+export type CardDetails = z.infer<typeof cardDetailsSchema>;
+export type Variant = z.infer<typeof variantSchema>;
 export type CatalogExpansionListItem = z.infer<typeof expansionListItemSchema>;
 
 export const parseExpansion = (json: unknown, expectedId: string): CatalogExpansion =>

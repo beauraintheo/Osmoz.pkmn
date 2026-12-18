@@ -350,3 +350,84 @@ it("cherche le logo dans les sources suivantes et restaure le cache après corre
   expect((await syncCatalog(root, anniversary, true)).expansion.logo).toBe(expansion.logo);
   expect(mock).not.toHaveBeenCalled();
 });
+
+it("associe les fiches détaillées par identifiant et les réutilise hors ligne", async ({
+  onTestFinished,
+}) => {
+  const root = await mkdtemp(join(tmpdir(), "osmoztcg-"));
+
+  onTestFinished(() => rm(root, { force: true, recursive: true }));
+
+  const definition = { id: "demo", name: "Essai", sources: [{ count: 2, id: "demo" }] };
+  const cards = ["001", "166"].map((localId) => ({
+    id: `demo-${localId}`,
+    image: `https://assets.tcgdex.net/fr/demo/${localId}`,
+    localId,
+    name: "Bulbizarre",
+  }));
+  const downloaded = [{ cardCount: { total: 2 }, cards, id: "demo", name: "Essai" }];
+  const detail = {
+    category: "Pokémon",
+    id: "demo-166",
+    rarity: "Illustration rare",
+    stage: "De base",
+    variants: { firstEdition: false, holo: true, normal: false, reverse: true, wPromo: false },
+  };
+  const mock = vi.fn(async (url: string): Promise<Response> => {
+    if (url.endsWith("/cards/demo-166")) {
+      return Response.json(detail);
+    }
+
+    return url.endsWith("/cards/demo-001")
+      ? Response.json({ id: "demo-001" })
+      : new Response(image);
+  });
+
+  vi.stubGlobal("fetch", mock);
+
+  const result = await syncCatalog(root, definition, false, { details: true, downloaded });
+
+  expect(
+    result.expansion.cards.map(({ category, rarity, stage, variants }) => ({
+      category,
+      rarity,
+      stage,
+      variants,
+    })),
+  ).toEqual([
+    { category: undefined, rarity: undefined, stage: undefined, variants: undefined },
+    {
+      category: "Pokémon",
+      rarity: "Illustration rare",
+      stage: "De base",
+      variants: ["holo", "reverse"],
+    },
+  ]);
+
+  mock.mockClear();
+
+  const cached = await syncCatalog(root, definition, true);
+
+  expect(cached.expansion.cards).toEqual(result.expansion.cards);
+  expect(mock).not.toHaveBeenCalled();
+
+  mock.mockImplementation(
+    async (url: string): Promise<Response> =>
+      url.endsWith("/cards/demo-166")
+        ? Response.json({ id: "demo-166", stage: "De base" })
+        : Response.json({ id: "demo-001" }),
+  );
+
+  const kept = await syncCatalog(root, definition, false, { details: true, downloaded });
+
+  expect(kept.expansion.cards[1]).toMatchObject({ rarity: "Illustration rare" });
+
+  mock.mockResolvedValueOnce(Response.json({ id: "demo-999", rarity: "Rare" }));
+
+  await expect(
+    syncCatalog(root, definition, false, { details: true, downloaded }),
+  ).rejects.toThrow();
+  expect((await syncCatalog(root, definition, true)).expansion.cards).toEqual(
+    result.expansion.cards,
+  );
+});

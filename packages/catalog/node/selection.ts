@@ -90,7 +90,9 @@ export const addSets = async (
   const next = registrySchema.parse([...additions, ...registry]);
 
   if (!registerOnly) {
-    await inBatches(sets, 1, ({ definition, raw }) => syncCatalog(root, definition, false, [raw]));
+    await inBatches(sets, 1, ({ definition, raw }) =>
+      syncCatalog(root, definition, false, { downloaded: [raw] }),
+    );
   }
 
   if (JSON.stringify(loadRegistry()) !== JSON.stringify(registry)) {

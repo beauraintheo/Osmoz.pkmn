@@ -91,6 +91,8 @@ const mock151 = async (page: Page): Promise<void> => {
           image,
           name,
           number: localId,
+          rarity: localId === "003" ? "Double rare" : "Commune",
+          variants: localId === "003" ? ["holo"] : ["normal", "reverse"],
         })),
       },
     }),
@@ -145,9 +147,9 @@ for (const [colorScheme, width, height] of [
 
     await expect(image).toBeVisible();
 
-    const bounds = await image.boundingBox();
-
-    expect(bounds?.width).toBeCloseTo(Math.min(width * 0.9, (height * 0.85 * 245) / 337), 0);
+    await expect
+      .poll(async () => (await image.boundingBox())?.width)
+      .toBeCloseTo(Math.min(width * 0.9, (height * 0.78 * 245) / 337), 0);
 
     await checkAccessibility(page);
     await page.keyboard.press("Escape");
@@ -274,4 +276,68 @@ test("parcourt le catalogue au clavier et retrouve le lien actif au retour", asy
   await page.keyboard.press("Enter");
 
   await expect(link).toBeFocused();
+});
+
+test("incline la carte et respecte la réduction des animations", async ({ page }) => {
+  await mock151(page);
+  await page.goto("/extensions/sv03.5");
+  await page.getByRole("button", { name: /Agrandir .* · 003/ }).click();
+
+  const dialog = page.getByRole("dialog");
+  const card = dialog.locator('.card[data-rarity="none"]');
+
+  await expect(card).toBeVisible();
+  await expect(dialog.getByRole("group", { name: "Version de la carte" })).toHaveCount(0);
+
+  const box = await card.boundingBox();
+
+  if (!box) {
+    throw new Error("Carte absente");
+  }
+
+  const opacity = (): Promise<number> =>
+    card.evaluate((element) =>
+      Number(getComputedStyle(element).getPropertyValue("--card-opacity")),
+    );
+
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height * 0.25);
+  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.3);
+
+  await expect.poll(opacity).toBeGreaterThan(0.2);
+  await expect(card.locator(".card__rotator")).toHaveCSS("transform", /matrix3d/);
+
+  await page.mouse.move(0, 0);
+
+  await expect.poll(opacity, { timeout: 15_000 }).toBeLessThan(0.05);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height * 0.75);
+  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7);
+
+  await expect.poll(opacity).toBeLessThan(0.05);
+
+  await checkAccessibility(page);
+});
+
+test("change de version pour une carte commune", async ({ page }) => {
+  await mock151(page);
+  await page.goto("/extensions/sv03.5");
+  await page.getByRole("button", { name: /Agrandir .* · 001/ }).click();
+
+  const dialog = page.getByRole("dialog");
+  const reverse = dialog.getByRole("button", { name: "Reverse" });
+
+  await expect(dialog.getByRole("button", { name: "Normale" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(dialog.locator(".card")).toHaveAttribute("data-rarity", "common");
+
+  await reverse.click();
+
+  await expect(reverse).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.locator(".card")).toHaveAttribute("data-rarity", "common reverse holo");
+  await expect(dialog).toBeVisible();
+
+  await checkAccessibility(page);
 });

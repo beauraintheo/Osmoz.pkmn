@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 import {
+  type CardDetails,
+  cardDetailsSchema,
   cardSchema,
   expansionObjectSchema,
   hasUniqueCards,
@@ -8,6 +10,7 @@ import {
   imagePathSchema,
   isUniqueBy,
   text as requiredText,
+  variantSchema,
 } from "../src/schemas.ts";
 
 const count = z.number().int().nonnegative();
@@ -22,6 +25,36 @@ export const tcgdexCardSchema = z.object({
 });
 
 export type TcgdexCard = z.infer<typeof tcgdexCardSchema>;
+
+export const parseTcgdexCardDetail = (json: unknown, id: string): CardDetails =>
+  z
+    .object({
+      category: requiredText.nullish(),
+      id: z.literal(id),
+      rarity: requiredText.nullish(),
+      stage: requiredText.nullish(),
+      trainerType: requiredText.nullish(),
+      variants: z
+        .object({
+          holo: z.boolean().nullish(),
+          normal: z.boolean().nullish(),
+          reverse: z.boolean().nullish(),
+        })
+        .nullish(),
+    })
+    .transform(
+      ({ category, rarity, stage, trainerType, variants }): CardDetails =>
+        cardDetailsSchema.parse({
+          category: category ?? undefined,
+          rarity: rarity ?? undefined,
+          stage: stage ?? undefined,
+          trainerType: trainerType ?? undefined,
+          variants: variants
+            ? variantSchema.options.filter((name) => variants[name] === true)
+            : undefined,
+        }),
+    )
+    .parse(json);
 
 export const tcgdexSetListSchema = z.array(
   z.object({

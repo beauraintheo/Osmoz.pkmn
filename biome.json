@@ -8,7 +8,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/src/routeTree.gen.ts", "!**/pnpm-lock.yaml"]
+    "includes": ["**", "!**/src/routeTree.gen.ts", "!**/pnpm-lock.yaml", "!**/HoloCard/effects"]
   },
   "formatter": {
     "enabled": true,

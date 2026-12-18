@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.0.1",
+  "license": "GPL-3.0-only",
   "scripts": {
     "catalog:list": "node --env-file=.env --env-file-if-exists=.env.local packages/catalog/node/selection.ts list",
     "catalog:add": "node --env-file=.env --env-file-if-exists=.env.local packages/catalog/node/selection.ts add",
@@ -81,9 +82,17 @@
       "limit": "160 kB"
     },
     {
-      "name": "CSS (brotli)",
-      "path": "dist/assets/*.css",
+      "name": "CSS initial (brotli)",
+      "path": [
+        "dist/assets/*.css",
+        "!dist/assets/HoloCard-*.css"
+      ],
       "limit": "10 kB"
+    },
+    {
+      "name": "CSS effets holo, différé (brotli)",
+      "path": "dist/assets/HoloCard-*.css",
+      "limit": "8 kB"
     }
   ]
 }

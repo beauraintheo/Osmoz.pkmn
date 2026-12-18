@@ -1,5 +1,6 @@
 .frame {
-  width: min(90vw, calc(85dvh * 245 / 337));
+  --card-aspect: 245 / 337;
+  width: min(90vw, calc(78dvh * 245 / 337));
 }
 
 html:has(.preview[open]) {
@@ -8,7 +9,6 @@ html:has(.preview[open]) {
 
 .preview::backdrop {
   background: var(--preview-backdrop);
-  backdrop-filter: blur(4px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -28,5 +28,10 @@ html:has(.preview[open]) {
     @starting-style {
       opacity: 0;
     }
+  }
+
+  .frame {
+    touch-action: pinch-zoom;
+    user-select: none;
   }
 }
